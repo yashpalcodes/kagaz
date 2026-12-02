@@ -12,7 +12,7 @@ schemes:
     nodal_agency: Ministry of Rural Development
     apply_portal: https://nsap.nic.in
     source_url: https://www.myscheme.gov.in/schemes/nsap-ignoaps
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: age, op: gte, value: 60 }
@@ -33,7 +33,7 @@ schemes:
     benefit_summary: Guaranteed monthly pension of ₹1,000 to ₹5,000 from age 60, depending on contribution
     nodal_agency: Pension Fund Regulatory and Development Authority (PFRDA)
     source_url: https://www.pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: age, op: gte, value: 18 }

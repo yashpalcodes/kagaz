@@ -23,6 +23,16 @@ needs another certificate first, so first-time applicants make repeated trips to
 - Voice-guided form filling with printable PDF output
 - State-pluggable data packs (adding a state means adding data, not code)
 
+## Data coverage
+
+Scheme and document data lives in `data/` as plain YAML and is checked by CI on every push.
+
+- **Central schemes** across agriculture, health, pensions, housing, energy, women and child welfare, savings and banking
+- **Karnataka** state schemes, including a state overlay on a central pension rule
+- **Rajasthan** is planned for Week 6 and will be added with data files only
+
+Every scheme carries a source URL and a last-verified date. Current counts and freshness are in [docs/DATA_STATUS.md](docs/DATA_STATUS.md).
+
 ## Repository layout
 
 apps/web React PWA
@@ -38,6 +48,8 @@ docs/ Design docs and specs
 git clone https://github.com/yashpalcodes/kagaz.git
 cd kagaz
 npm install
+npm run db:up
+npm run db:seed
 npm test
 ```
 

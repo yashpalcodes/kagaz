@@ -13,7 +13,7 @@ schemes:
     nodal_agency: Ministry of Women and Child Development
     apply_portal: https://pmmvy.wcd.gov.in/
     source_url: https://eparlib.nic.in/bitstream/123456789/959057/1/AU3033.pdf
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: gender, op: eq, value: female }
@@ -35,7 +35,7 @@ schemes:
     benefit_summary: Government-set interest rate and tax benefits; deposits from ₹250 up to ₹1.5 lakh a year
     nodal_agency: Ministry of Finance (accounts at India Post and authorised banks)
     source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule: { field: has_girl_child_under_10, op: eq, value: true }
     documents:
       - [birth_certificate]

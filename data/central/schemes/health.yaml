@@ -12,7 +12,7 @@ schemes:
     nodal_agency: National Health Authority
     apply_portal: https://nha.gov.in/PM-JAY
     source_url: https://mohfw.gov.in/press-info/7914
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule: { field: age, op: gte, value: 70 }
     documents:
       - [aadhaar]

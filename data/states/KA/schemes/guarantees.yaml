@@ -16,7 +16,7 @@ schemes:
     nodal_agency: Department of Women and Child Development, Karnataka
     apply_portal: https://sevasindhugs.karnataka.gov.in
     source_url: https://www.deccanherald.com/india/karnataka/tax-paying-women-out-of-gruha-lakshmi-karnataka-govt-1225467.html
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: gender, op: eq, value: female }
@@ -42,7 +42,7 @@ schemes:
     nodal_agency: Energy Department, Karnataka
     apply_portal: https://sevasindhugs.karnataka.gov.in
     source_url: https://www.deccanherald.com/india/karnataka/registration-on-seva-sindhu-must-for-gruha-jyothi-1225194.html
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule: { field: average_monthly_electricity_units, op: lt, value: 200 }
     documents:
       - [aadhaar]
@@ -61,7 +61,7 @@ schemes:
     nodal_agency: Transport Department, Karnataka
     apply_portal: https://sevasindhugs.karnataka.gov.in
     source_url: https://thehansindia.com/karnataka/shakti-smart-cards-where-to-obtain-them-for-free-bus-travel-for-women-in-karnataka-conditions-apply-801648
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule: { field: gender, op: eq, value: female }
     documents:
       - [aadhaar, voter_id]

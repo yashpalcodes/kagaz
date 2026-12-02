@@ -14,7 +14,7 @@ schemes:
     nodal_agency: Ministry of Agriculture and Farmers Welfare
     apply_portal: https://pmkisan.gov.in
     source_url: https://pib.gov.in/PressReleasePage.aspx?PRID=1575610
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: owns_agricultural_land, op: eq, value: true }

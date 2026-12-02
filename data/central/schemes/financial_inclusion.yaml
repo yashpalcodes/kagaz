@@ -13,7 +13,7 @@ schemes:
     nodal_agency: Department of Financial Services
     apply_portal: https://www.pmjdy.gov.in/scheme
     source_url: https://sbi.bank.in/en/web/faq-s/faq-pradhan-mantri-jan-dhan-yojana-pmjdy
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     rule:
       all:
         - { field: age, op: gte, value: 10 }

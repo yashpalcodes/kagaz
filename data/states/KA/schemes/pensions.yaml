@@ -15,7 +15,7 @@ schemes:
     nodal_agency: Revenue Department, Karnataka (Social Security and Pensions)
     apply_portal: https://sevasindhu.karnataka.gov.in
     source_url: https://www.business-standard.com/finance/personal-finance/karnataka-raises-pension-income-limit-to-rs-1-2-lakh-who-benefits-126082000619_1.html
-    last_verified: "2026-11-28"
+    last_verified: "2026-12-02"
     extends: central.ignoaps
     overrides:
       rule_mode: and
