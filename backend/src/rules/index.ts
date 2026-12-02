@@ -7,3 +7,6 @@ export { resolveRule, RuleError, MAX_EXTENDS_DEPTH } from "./resolve";
 export { validateSchemeRules } from "./validateSchemes";
 export { evaluateRule } from "./evaluate";
 export type { Tri, Profile, ProfileValue } from "./evaluate";
+export { explainRule } from "./explain";
+export type { Reason, RuleExplanation } from "./explain";
+export { describeReason, describeCondition, formatValue } from "./describe";
