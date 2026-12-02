@@ -81,3 +81,33 @@ any child passes, otherwise unknown propagates.
 - `backend/src/rules/validate.ts`: field, operator and value checks
 - `backend/src/rules/resolve.ts`: overlay resolution
 - `backend/src/rules/validateSchemes.ts`: whole-set validation, used by the seed validator
+
+## Evaluator behaviour (backend/src/rules/evaluate.ts)
+
+The profile is a flat object of field values. A field that is missing, `null` or `undefined` is
+unanswered. `0` and `false` are real answers.
+
+| Situation                                         | Result           |
+| ------------------------------------------------- | ---------------- |
+| Field unanswered                                  | `unknown`        |
+| Value of the wrong kind (text for a number, etc.) | `unknown`        |
+| Number is NaN or infinite                         | `unknown`        |
+| Otherwise                                         | `pass` or `fail` |
+
+Groups combine results:
+
+| Group | pass               | fail              | unknown                 |
+| ----- | ------------------ | ----------------- | ----------------------- |
+| `all` | every child passes | any child fails   | none fail, some unknown |
+| `any` | any child passes   | every child fails | none pass, some unknown |
+| `not` | child fails        | child passes      | child unknown           |
+
+A single failed condition inside `all` settles the result even if other answers are missing,
+because no later answer can change it.
+
+## Scheme-level evaluation (backend/src/eligibility)
+
+- Overlays are resolved before evaluation (`resolveRule`).
+- A state scheme that `extends` a central scheme replaces that central scheme for its state.
+  A user in Karnataka sees `KA.ignoaps` and not `central.ignoaps`. A user in a state without an
+  overlay sees the central scheme.
