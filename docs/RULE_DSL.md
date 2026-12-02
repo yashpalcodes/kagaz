@@ -111,3 +111,29 @@ because no later answer can change it.
 - A state scheme that `extends` a central scheme replaces that central scheme for its state.
   A user in Karnataka sees `KA.ignoaps` and not `central.ignoaps`. A user in a state without an
   overlay sees the central scheme.
+
+## Explanations (backend/src/rules/explain.ts)
+
+`explainRule` returns the result plus the reasons behind it:
+
+| Result    | `reasons`                    | `needs`                                 |
+| --------- | ---------------------------- | --------------------------------------- |
+| `pass`    | conditions that were met     | empty                                   |
+| `fail`    | conditions that were not met | empty                                   |
+| `unknown` | empty                        | fields that can still settle the result |
+
+A reason is `{ field, op, expected, actual }` and carries no text, so any language can render
+it. Under `not` the operator is flipped, so a failed `not(age >= 60)` is reported as
+`age lt 60`.
+
+`needs` skips groups that are already settled. An `all` that has a failed condition needs no
+further answers. An `any` that has a passing condition needs none either.
+
+`describeReason` produces the English sentence, for example
+`Annual family income should be at most ₹1,20,000, but it is ₹1,50,000`.
+
+## Next questions (backend/src/eligibility/explainSchemes.ts)
+
+`nextQuestions` collects the `needs` of every applicable scheme and orders the fields by how
+many schemes each one can still settle. The intake wizard uses this to ask the most useful
+question first and to skip fields that no remaining scheme needs.
