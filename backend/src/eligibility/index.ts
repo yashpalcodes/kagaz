@@ -5,3 +5,5 @@ export { schemeDocuments } from "./schemeDocuments";
 export { recommend } from "./recommend";
 export type { Recommendation, RecommendOptions } from "./recommend";
 export { renderRecommendation } from "./renderRecommendation";
+export { summarizeEligibility } from "./summary";
+export type { EligibilitySummary } from "./summary";
