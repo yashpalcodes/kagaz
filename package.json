@@ -1,6 +1,6 @@
 {
   "name": "kagaz",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Scheme and document dependency navigator with voice-guided form filling",
