@@ -11,7 +11,9 @@
     "data:status": "tsx src/data/report.ts --write",
     "plan:tree": "tsx src/planner/cli.ts",
     "plan:docs": "tsx src/planner/docsCli.ts",
-    "recommend": "tsx src/eligibility/recommendCli.ts"
+    "recommend": "tsx src/eligibility/recommendCli.ts",
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts"
   },
   "dependencies": {
     "ajv": "^8.20.0",

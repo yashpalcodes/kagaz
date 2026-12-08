@@ -1,0 +1,66 @@
+# API
+
+Express server in `backend/src/api`. Start it with `npm run dev:api` (port 3001, or `PORT`).
+Data files are loaded and validated at startup, and the server refuses to start if they are
+invalid. Browser calls are allowed from `CORS_ORIGIN` (default `http://localhost:5173`).
+
+No request body is stored or logged, and every response sends `Cache-Control: no-store`.
+
+## Endpoints
+
+| Method | Path              | Purpose                                                              |
+| ------ | ----------------- | -------------------------------------------------------------------- |
+| GET    | `/health`         | Liveness check                                                       |
+| GET    | `/states`         | States with a data pack: code, name, status, languages, scheme count |
+| GET    | `/profile-fields` | Field registry (type, label, unit, allowed values) for the wizard    |
+| POST   | `/eligibility`    | Eligibility results, reasons and the next questions to ask           |
+| POST   | `/plan`           | Eligibility plus the merged, ordered document plan                   |
+
+### POST /eligibility
+
+```json
+{ "state": "KA", "profile": { "age": 66, "gender": "female" } }
+```
+
+- `state`: state code, case-insensitive
+- `profile`: answers so far. Omit a question or send `null` when it is not answered yet.
+  Send `{}` for an empty profile.
+
+Response: `eligible`, `possible`, `notEligible` (each scheme with `because` and `needs`),
+`replaced` (central schemes replaced by a state version) and `nextQuestions`.
+
+### POST /plan
+
+Same body as `/eligibility`, plus:
+
+- `owned`: document types the family already holds, for example `["aadhaar"]`
+- `includePossible`: when true, also plan documents for schemes that are still undecided
+
+Response: everything above plus `conflicts`, `plan` (`steps` with order, wave, issuer,
+`servedBy` and `waitsFor`; `alreadyHave`; `byScheme`) and `warnings`.
+
+## Errors
+
+All errors share one shape:
+
+```json
+{
+  "error": {
+    "code": "invalid_request",
+    "message": "The request is not valid",
+    "details": ["profile.age: expected a number"]
+  }
+}
+```
+
+| Status | Code                | When                                                           |
+| ------ | ------------------- | -------------------------------------------------------------- |
+| 400    | `invalid_request`   | Unknown field or state, wrong type, out of range, bad property |
+| 400    | `invalid_json`      | Body is not valid JSON                                         |
+| 413    | `payload_too_large` | Body larger than 100 KB                                        |
+| 404    | `not_found`         | Unknown route                                                  |
+| 422    | `plan_failed`       | The document plan could not be computed                        |
+| 500    | `internal_error`    | Unexpected failure, details are only in the server log         |
+
+Unknown profile fields are rejected on purpose, so a misspelled field never turns into a silently
+unanswered question.

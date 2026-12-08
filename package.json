@@ -32,7 +32,9 @@
     "data:status": "npm run data:status -w backend",
     "plan:tree": "npm run plan:tree -w backend --",
     "plan:docs": "npm run plan:docs -w backend --",
-    "recommend": "npm run recommend -w backend --"
+    "recommend": "npm run recommend -w backend --",
+    "dev:api": "npm run dev -w backend",
+    "start:api": "npm run start -w backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
