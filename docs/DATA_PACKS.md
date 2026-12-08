@@ -102,3 +102,18 @@ schemes must have at least one document type that resolves to a variant (central
 state variant). A new state must therefore define variants such as `ration_card` and
 `land_record` before CI passes. This is what keeps plans from pointing at documents that do not
 exist in that state.
+
+## Exclusions
+
+A scheme may list benefits that cannot be combined with it:
+
+```yaml
+excludes: [central.other_scheme]
+```
+
+- Exclusions are treated as symmetric. Listing the pair on one side is enough.
+- A central scheme may exclude only central schemes. A state scheme may exclude central schemes
+  and schemes of its own state.
+- If a state overlay replaces the excluded central scheme, the exclusion applies to the overlay.
+- Add an exclusion only when the scheme's official source states it. No exclusions are seeded
+  yet because none of the current sources confirms one.

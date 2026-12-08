@@ -64,6 +64,22 @@ export function validateSchemeData(
       });
     }
 
+    if (s.excludes !== undefined) {
+      if (!Array.isArray(s.excludes)) {
+        fail("excludes must be a list of scheme ids");
+      } else {
+        if (new Set(s.excludes).size !== s.excludes.length)
+          fail("excludes lists the same scheme twice");
+        for (const other of s.excludes) {
+          const target = byId.get(other);
+          if (other === s.id) fail("a scheme cannot exclude itself");
+          else if (!target) fail(`excludes unknown scheme "${other}"`);
+          else if (target.level === "state" && target.state !== owner) {
+            fail(`excludes "${other}", which is outside this scheme's scope`);
+          }
+        }
+      }
+    }
     if (s.extends) {
       const parent = byId.get(s.extends);
       if (parent && parent.level !== "central")

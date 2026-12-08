@@ -14,6 +14,8 @@ export interface SchemeDef extends SchemeRuleSource {
   last_verified: string;
   /** Outer list = AND (every group is needed). Inner list = OR (any one document works). */
   documents?: string[][];
+  /** Schemes whose benefits cannot be combined with this one. Treated as symmetric. */
+  excludes?: string[];
 }
 
 /** A scheme together with the folder it was loaded from ("central" or a state code). */

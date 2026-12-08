@@ -66,3 +66,38 @@ describe("seedDatabase", () => {
     expect(await count("schemes")).toBe(schemes.length);
   });
 });
+
+describe("scheme exclusions", () => {
+  it("stores declared exclusions and restores the real data afterwards", async () => {
+    const real = await loadAndValidate();
+    const make = (id: string, extra: { excludes?: string[] } = {}) => ({
+      scope: "central",
+      scheme: {
+        id,
+        name: id,
+        level: "central" as const,
+        category: "test",
+        description: "d",
+        source_url: "https://example.org",
+        last_verified: "2026-01-01",
+        rule: { field: "age", op: "gte" as const, value: 18 },
+        documents: [["aadhaar"]],
+        ...extra,
+      },
+    });
+
+    try {
+      await seedDatabase(pool, { ...real.pack, states: [] }, [
+        make("central.a", { excludes: ["central.b"] }),
+        make("central.b"),
+      ]);
+      const { rows } = await pool.query(
+        "SELECT scheme_id, excluded_scheme_id FROM scheme_exclusions",
+      );
+      expect(rows).toEqual([{ scheme_id: "central.a", excluded_scheme_id: "central.b" }]);
+    } finally {
+      await seedDatabase(pool, real.pack, real.schemes);
+    }
+    expect(await count("scheme_exclusions")).toBe(0);
+  });
+});

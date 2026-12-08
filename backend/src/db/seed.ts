@@ -126,6 +126,15 @@ export async function seedDatabase(
       }
     }
 
+    // Exclusions go in after every scheme exists, because both sides are foreign keys.
+    for (const { scheme: s } of schemes) {
+      for (const other of s.excludes ?? []) {
+        await client.query(
+          "INSERT INTO scheme_exclusions (scheme_id, excluded_scheme_id) VALUES ($1, $2)",
+          [s.id, other],
+        );
+      }
+    }
     await client.query("COMMIT");
     return {
       states: pack.states.length,
