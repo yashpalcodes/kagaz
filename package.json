@@ -30,7 +30,8 @@
     "db:seed": "npm run db:seed -w backend",
     "data:report": "npm run data:report -w backend",
     "data:status": "npm run data:status -w backend",
-    "plan:tree": "npm run plan:tree -w backend --"
+    "plan:tree": "npm run plan:tree -w backend --",
+    "plan:docs": "npm run plan:docs -w backend --"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

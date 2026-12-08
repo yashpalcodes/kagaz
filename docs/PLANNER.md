@@ -34,3 +34,39 @@ separate check that tells apart a harmless-looking loop from one that blocks a d
 ```bash
 npm run plan:tree -- KA income_certificate
 ```
+
+## Planning (backend/src/planner/plan.ts)
+
+`planDocuments(graph, requirements, owned)` turns requirements into an ordered plan.
+
+- `requirements` is a list of AND-of-OR groups, the same shape as a scheme's `documents`.
+- `owned` lists document types the family already holds.
+
+### Choosing documents
+
+The planner searches the alternatives and keeps the set with the fewest documents to obtain.
+One document can serve several groups, so shared documents count once. A group is satisfied
+for free when the family owns any member, and an owned document's own prerequisites are never
+needed. Equal-cost sets resolve to the alternative listed first in the data, so the result is
+deterministic. The search stops with an error after 200,000 explored options.
+
+### Ordering
+
+Chosen documents are sorted into **waves**. A document's wave is one more than the highest wave
+among the plan members it waits for. Wave 1 can start now, and documents in the same wave can
+be pursued in parallel. A document waits only for plan members in groups the family cannot
+already satisfy.
+
+### Output
+
+```text
+steps:       order, wave, type, name, issuer, portalUrl, validityMonths, verified, source, waitsFor
+alreadyHave: owned documents that the plan relies on
+```
+
+### Try it
+
+```bash
+npm run plan:docs -- KA income_certificate
+npm run plan:docs -- KA income_certificate --have aadhaar
+```
