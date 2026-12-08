@@ -6,3 +6,5 @@ export { renderTree } from "./tree";
 export { planDocuments, PlanError, MAX_SEARCH_STEPS } from "./plan";
 export type { DocumentPlan, PlanStep } from "./plan";
 export { renderPlan } from "./renderPlan";
+export { mergePlans } from "./merge";
+export type { MergedPlan, MergedStep, SchemeDocuments } from "./merge";

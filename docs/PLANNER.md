@@ -70,3 +70,32 @@ alreadyHave: owned documents that the plan relies on
 npm run plan:docs -- KA income_certificate
 npm run plan:docs -- KA income_certificate --have aadhaar
 ```
+
+## Merging plans across schemes (backend/src/planner/merge.ts)
+
+`mergePlans(graph, schemes, owned)` plans the documents of several schemes together, so a
+document that many schemes need is obtained once. Each step carries `servedBy`: the schemes that
+need that document directly or through a prerequisite. `byScheme` gives the reverse view.
+
+## Recommendation (backend/src/eligibility/recommend.ts)
+
+`recommend(schemes, profile, state, fields, graph, options)` is the single call the API makes.
+
+| Field           | Content                                                                          |
+| --------------- | -------------------------------------------------------------------------------- |
+| `eligible`      | Schemes that pass, each with the conditions that were met                        |
+| `possible`      | Schemes that are still unknown, with the fields that would settle them           |
+| `notEligible`   | Schemes that fail, each with the conditions that were not met                    |
+| `replaced`      | Central schemes replaced by a state version for this state                       |
+| `conflicts`     | Pairs of planned schemes whose benefits cannot be combined                       |
+| `plan`          | Merged document plan: ordered steps, waves, `servedBy`, documents already held   |
+| `nextQuestions` | Unanswered fields ranked by how many schemes they can settle                     |
+| `warnings`      | Plain-language notes: conflicts, unverified document details, unanswered schemes |
+
+The plan covers eligible schemes. `includePossible` adds the schemes that are still unknown.
+Documents in `owned` are treated as already obtained.
+
+```bash
+npm run recommend -- KA samples/lakshmi.json
+npm run recommend -- KA samples/lakshmi.json --have aadhaar --possible
+```
