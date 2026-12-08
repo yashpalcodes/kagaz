@@ -1,10 +1,10 @@
+import { lakshmi } from "../testing/profiles";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadDataPack } from "../data/load";
 import { loadSchemes } from "../data/loadSchemes";
 import type { SchemeDef } from "../data/schemeTypes";
 import { buildDocumentGraph } from "../planner/build";
 import { DocumentGraph } from "../planner/graph";
-import type { Profile } from "../rules/evaluate";
 import { loadProfileFields } from "../rules/fields";
 import type { FieldDef } from "../rules/types";
 import { findConflicts } from "./conflicts";
@@ -113,26 +113,6 @@ describe("recommend on the real data", () => {
     fields = await loadProfileFields();
     graph = buildDocumentGraph(await loadDataPack(), "KA");
   });
-
-  /** A 66-year-old woman in rural Karnataka from a BPL household. */
-  const lakshmi: Profile = {
-    age: 66,
-    gender: "female",
-    social_category: "obc",
-    area_type: "rural",
-    annual_family_income: 60000,
-    highest_earner_monthly_income: 5000,
-    is_bpl_household: true,
-    has_ration_card: true,
-    is_head_of_family_on_ration_card: true,
-    has_bank_account: true,
-    has_lpg_connection: false,
-    owns_agricultural_land: false,
-    owns_pucca_house: false,
-    pays_income_tax: false,
-    family_pays_income_tax_or_gst: false,
-    average_monthly_electricity_units: 90,
-  };
 
   it("groups schemes by result and lists the replaced central scheme", () => {
     const rec = recommend(schemes, lakshmi, "KA", fields, graph);

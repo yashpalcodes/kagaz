@@ -1,4 +1,4 @@
-import { GraphError, type DocumentGraph } from "./graph";
+import type { DocumentGraph } from "./graph";
 
 export class PlanError extends Error {}
 
@@ -142,5 +142,3 @@ function orderPlan(
 
   return { steps, alreadyHave };
 }
-
-export { GraphError };

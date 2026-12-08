@@ -7,3 +7,5 @@ export type { Recommendation, RecommendOptions } from "./recommend";
 export { renderRecommendation } from "./renderRecommendation";
 export { summarizeEligibility } from "./summary";
 export type { EligibilitySummary } from "./summary";
+export { replacementMap, listReplacements } from "./evaluateSchemes";
+export type { Replacement } from "./evaluateSchemes";

@@ -4,6 +4,7 @@ import { mergePlans, type MergedPlan } from "../planner/merge";
 import type { Profile } from "../rules/evaluate";
 import type { FieldDef } from "../rules/types";
 import { findConflicts, type Conflict } from "./conflicts";
+import { listReplacements, replacementMap, type Replacement } from "./evaluateSchemes";
 import {
   explainSchemes,
   nextQuestions,
@@ -25,7 +26,7 @@ export interface Recommendation {
   possible: SchemeExplanation[];
   notEligible: SchemeExplanation[];
   /** Central schemes that a state version replaces for this state. */
-  replaced: { central: string; by: string }[];
+  replaced: Replacement[];
   conflicts: Conflict[];
   plan: MergedPlan;
   nextQuestions: Question[];
@@ -50,15 +51,7 @@ export function recommend(
   const possible = explanations.filter((e) => e.result === "unknown");
   const notEligible = explanations.filter((e) => e.result === "fail");
 
-  const replacedBy = new Map<string, string>();
-  for (const s of schemes) {
-    if (s.level === "state" && s.state === stateCode && s.extends && byId.has(s.extends)) {
-      replacedBy.set(s.extends, s.id);
-    }
-  }
-  const replaced = [...replacedBy]
-    .map(([central, by]) => ({ central, by }))
-    .sort((a, b) => a.by.localeCompare(b.by));
+  const replacedBy = replacementMap(schemes, stateCode);
 
   const planned = options.includePossible ? [...eligible, ...possible] : eligible;
   const plan = mergePlans(
@@ -100,7 +93,7 @@ export function recommend(
     eligible,
     possible,
     notEligible,
-    replaced,
+    replaced: listReplacements(replacedBy),
     conflicts,
     plan,
     nextQuestions: nextQuestions(explanations, fields),

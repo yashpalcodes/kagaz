@@ -1,6 +1,7 @@
 import type { SchemeDef } from "../data/schemeTypes";
 import type { Profile } from "../rules/evaluate";
 import type { FieldDef } from "../rules/types";
+import { listReplacements, replacementMap, type Replacement } from "./evaluateSchemes";
 import {
   explainSchemes,
   nextQuestions,
@@ -14,7 +15,7 @@ export interface EligibilitySummary {
   possible: SchemeExplanation[];
   notEligible: SchemeExplanation[];
   /** Central schemes that a state version replaces for this state. */
-  replaced: { central: string; by: string }[];
+  replaced: Replacement[];
   nextQuestions: Question[];
 }
 
@@ -26,20 +27,12 @@ export function summarizeEligibility(
   fields: ReadonlyMap<string, FieldDef>,
 ): EligibilitySummary {
   const explanations = explainSchemes(schemes, profile, stateCode, fields);
-  const known = new Set(schemes.map((s) => s.id));
-  const replaced = schemes
-    .filter(
-      (s) => s.level === "state" && s.state === stateCode && s.extends && known.has(s.extends),
-    )
-    .map((s) => ({ central: s.extends as string, by: s.id }))
-    .sort((a, b) => a.by.localeCompare(b.by));
-
   return {
     state: stateCode,
     eligible: explanations.filter((e) => e.result === "pass"),
     possible: explanations.filter((e) => e.result === "unknown"),
     notEligible: explanations.filter((e) => e.result === "fail"),
-    replaced,
+    replaced: listReplacements(replacementMap(schemes, stateCode)),
     nextQuestions: nextQuestions(explanations, fields),
   };
 }

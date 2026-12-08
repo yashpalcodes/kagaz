@@ -1,7 +1,8 @@
+import { lakshmi } from "../testing/profiles";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadSchemes } from "../data/loadSchemes";
 import type { SchemeDef } from "../data/schemeTypes";
-import type { Profile, Tri } from "../rules/evaluate";
+import type { Tri } from "../rules/evaluate";
 import { applicableSchemes, evaluateSchemes } from "./evaluateSchemes";
 
 let schemes: SchemeDef[] = [];
@@ -9,26 +10,6 @@ let schemes: SchemeDef[] = [];
 beforeAll(async () => {
   schemes = (await loadSchemes()).map((s) => s.scheme);
 });
-
-/** A 66-year-old woman in rural Karnataka from a BPL household. */
-const lakshmi: Profile = {
-  age: 66,
-  gender: "female",
-  social_category: "obc",
-  area_type: "rural",
-  annual_family_income: 60000,
-  highest_earner_monthly_income: 5000,
-  is_bpl_household: true,
-  has_ration_card: true,
-  is_head_of_family_on_ration_card: true,
-  has_bank_account: true,
-  has_lpg_connection: false,
-  owns_agricultural_land: false,
-  owns_pucca_house: false,
-  pays_income_tax: false,
-  family_pays_income_tax_or_gst: false,
-  average_monthly_electricity_units: 90,
-};
 
 const byId = (results: { id: string; result: Tri }[]) =>
   Object.fromEntries(results.map((r) => [r.id, r.result]));
