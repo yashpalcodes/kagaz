@@ -25,10 +25,28 @@ export default defineConfig({
           { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
           { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
+        screenshots: [
+          {
+            src: "screenshots/wide.png",
+            sizes: "1280x720",
+            type: "image/png",
+            form_factor: "wide",
+            label: "Kagaz home screen on a computer",
+          },
+          {
+            src: "screenshots/narrow.png",
+            sizes: "540x960",
+            type: "image/png",
+            form_factor: "narrow",
+            label: "Kagaz home screen on a phone",
+          },
+        ],
       },
       workbox: {
         // Only the app shell is cached. API responses describe a family's situation, so they never are.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        // Screenshots are only read by the install dialog, so they are not worth caching.
+        globIgnores: ["screenshots/**"],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api/],
       },

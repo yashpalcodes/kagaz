@@ -93,3 +93,19 @@ Design requirements:
 - Minimum touch target size: 48px.
 - Visible keyboard focus outlines.
 - Brand colour defined using `--color-brand` in `src/index.css`.
+
+## Install screenshots
+
+Chrome shows its richer install dialog only when the manifest lists at least one `wide` and one
+`narrow` screenshot. They are generated from the running app, so they never need manual capture:
+
+```bash
+npm run screenshots
+```
+
+This starts the dev server, opens it in Playwright's Chromium at 1280x720 and 540x960, answers
+the health check itself (no backend needed) and writes `frontend/public/screenshots/wide.png` and
+`narrow.png`. Run it again whenever the home screen changes noticeably, and commit the images.
+The first run needs the browser once: `npm exec -w frontend -- playwright install chromium`.
+
+Screenshots are excluded from the service worker cache, because only the install dialog reads them.

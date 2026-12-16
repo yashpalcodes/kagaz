@@ -38,7 +38,8 @@
     "test:coverage": "vitest run --coverage",
     "dev:web": "npm run dev -w frontend",
     "build:web": "npm run build -w frontend",
-    "preview:web": "npm run preview -w frontend"
+    "preview:web": "npm run preview -w frontend",
+    "screenshots": "npm run screenshots -w frontend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
