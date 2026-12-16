@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "Kagaz",
+    "tagline": "Find the government schemes you qualify for, and the documents to get first."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "home": {
+    "start": "Start",
+    "comingSoon": "The questions will appear here soon.",
+    "disclaimer": "Scheme rules change. Always confirm at the issuing office before applying."
+  },
+  "status": {
+    "checking": "Checking service...",
+    "online": "Service connected",
+    "offline": "Service not reachable"
+  }
+}
