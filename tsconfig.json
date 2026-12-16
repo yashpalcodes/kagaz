@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["backend/**/*.ts", "frontend/**/*.ts", "frontend/**/*.tsx"],
+  "include": ["backend/**/*.ts", "frontend/scripts/**/*.ts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

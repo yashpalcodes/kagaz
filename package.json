@@ -21,7 +21,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace frontend",
     "test": "vitest run",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
@@ -35,7 +35,10 @@
     "recommend": "npm run recommend -w backend --",
     "dev:api": "npm run dev -w backend",
     "start:api": "npm run start -w backend",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "dev:web": "npm run dev -w frontend",
+    "build:web": "npm run build -w frontend",
+    "preview:web": "npm run preview -w frontend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

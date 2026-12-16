@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+}
