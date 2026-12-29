@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-
-export const API_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
+import { API_BASE } from "../api/client";
 
 type Status = "checking" | "online" | "offline";
 
