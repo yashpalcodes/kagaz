@@ -1,5 +1,5 @@
 import path from "node:path";
-import { loadProfileFields } from "../rules/fields";
+import { loadProfileFields, validateProfileFields } from "../rules/fields";
 import { DATA_DIR, loadDataPack } from "./load";
 import { loadSchemes } from "./loadSchemes";
 import type { ScopedScheme } from "./schemeTypes";
@@ -23,6 +23,7 @@ export async function loadAndValidate(dataDir = DATA_DIR): Promise<LoadedData> {
   ]);
   const typeIds = new Set(pack.types.map((t) => t.id));
   const errors = [
+    ...validateProfileFields(fields.values()),
     ...validateDataPack(pack),
     ...validateSchemeData(schemes, typeIds, fields),
     ...validateDocumentCoverage(pack, schemes),

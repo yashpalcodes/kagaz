@@ -85,3 +85,16 @@ describe("nextQuestions", () => {
     );
   });
 });
+
+describe("nextQuestions order", () => {
+  it("asks related questions in the order their rule needs them", () => {
+    const order = nextQuestions(explainSchemes(schemes, {}, "KA", fields), fields).map(
+      (q) => q.field,
+    );
+    const before = (a: string, b: string) =>
+      expect(order.indexOf(a)).toBeLessThan(order.indexOf(b));
+    before("is_pregnant_or_lactating", "is_first_living_child");
+    before("is_first_living_child", "is_government_employee");
+    before("has_ration_card", "is_head_of_family_on_ration_card");
+  });
+});

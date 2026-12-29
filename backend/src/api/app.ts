@@ -44,6 +44,7 @@ export function createApp(ctx: AppContext, options: AppOptions = {}): Express {
       .map(({ meta }) => ({
         code: meta.code,
         name: meta.name,
+        names: meta.names ?? {},
         status: meta.status,
         languages: meta.languages,
         schemeCount: applicableSchemes(ctx.schemes, meta.code).length,

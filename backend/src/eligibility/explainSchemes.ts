@@ -45,7 +45,7 @@ export function explainSchemes(
   });
 }
 
-/** Unanswered fields, most useful first (settles the most schemes), then alphabetical. */
+/** Unanswered fields, most useful first (settles the most schemes), then in the order the rules first ask for them. */
 export function nextQuestions(
   explanations: readonly SchemeExplanation[],
   fields: ReadonlyMap<string, FieldDef>,
@@ -57,5 +57,5 @@ export function nextQuestions(
   }
   return [...schemesByField.entries()]
     .map(([field, schemeIds]) => ({ field, label: fields.get(field)?.label ?? field, schemeIds }))
-    .sort((a, b) => b.schemeIds.length - a.schemeIds.length || a.field.localeCompare(b.field));
+    .sort((a, b) => b.schemeIds.length - a.schemeIds.length);
 }

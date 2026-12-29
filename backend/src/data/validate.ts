@@ -1,3 +1,4 @@
+import { TEXT_LANGUAGES } from "../rules/fields";
 import type { DataPack, DocumentVariantDef } from "./types";
 
 const ID_RE = /^[a-z][a-z0-9_]*$/;
@@ -34,6 +35,7 @@ export function validateDataPack(pack: DataPack, today = new Date()): string[] {
     if (!Array.isArray(s.meta.languages) || s.meta.languages.length === 0) {
       errors.push(`${scope}: languages must be a non-empty list`);
     }
+    checkStateNames(scope, s.meta.names, errors);
     checkVariants(scope, s.variants, typeIds, today, errors);
     checkGraph(scope, resolveFor(pack.central, s.variants), errors);
   }
@@ -138,4 +140,19 @@ function checkGraph(
     mark.set(id, "done");
   };
   for (const id of resolved.keys()) visit(id, []);
+}
+
+function checkStateNames(scope: string, names: unknown, errors: string[]): void {
+  if (names === undefined) return;
+  if (typeof names !== "object" || names === null || Array.isArray(names)) {
+    errors.push(`${scope}: names must map language codes to names`);
+    return;
+  }
+  for (const [lang, value] of Object.entries(names)) {
+    if (!(TEXT_LANGUAGES as readonly string[]).includes(lang)) {
+      errors.push(`${scope}: names has unknown language "${lang}"`);
+    } else if (typeof value !== "string" || value.trim() === "") {
+      errors.push(`${scope}: names.${lang} must not be empty`);
+    }
+  }
 }

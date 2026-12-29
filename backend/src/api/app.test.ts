@@ -22,13 +22,14 @@ describe("read endpoints", () => {
     expect(res.body).toEqual({ status: "ok" });
   });
 
-  it("lists the available states with their scheme counts", async () => {
+  it("lists the available states with their names and scheme counts", async () => {
     const res = await request(app).get("/states");
     expect(res.status).toBe(200);
     expect(res.body.states).toEqual([
       {
         code: "KA",
         name: "Karnataka",
+        names: { kn: "ಕರ್ನಾಟಕ", hi: "कर्नाटक" },
         status: "partial",
         languages: ["kn", "en"],
         schemeCount: 12,

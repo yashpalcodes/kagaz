@@ -1,3 +1,4 @@
+import { loadProfileFields, missingTranslations } from "../rules/fields";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { checkFreshness, DEFAULT_MAX_AGE_DAYS } from "./freshness";
@@ -29,6 +30,12 @@ const coverage = ["central", ...pack.states.map((s) => s.dir)].map((scope) => {
 for (const c of coverage) {
   console.log(`${c.label}: ${c.schemes} schemes, ${c.variants} document variants`);
 }
+const fields = await loadProfileFields(path.join(DATA_DIR, "profile_fields.json"));
+const gaps = Object.entries(missingTranslations(fields.values()))
+  .map(([lang, keys]) => `${lang} ${keys.length}`)
+  .join(", ");
+console.log(`Missing translations of profile field text: ${gaps}`);
+
 if (stale.length === 0) {
   console.log(`Freshness: every scheme was verified within ${DEFAULT_MAX_AGE_DAYS} days.`);
 } else {

@@ -10,6 +10,7 @@ function problem(def: FieldDef, value: unknown): string | null {
   switch (def.type) {
     case "number":
       if (typeof value !== "number" || !Number.isFinite(value)) return "expected a number";
+      if (def.integer && !Number.isInteger(value)) return "expected a whole number";
       if (def.min !== undefined && value < def.min) return `must be at least ${def.min}`;
       if (def.max !== undefined && value > def.max) return `must be at most ${def.max}`;
       return null;

@@ -64,3 +64,12 @@ All errors share one shape:
 
 Unknown profile fields are rejected on purpose, so a misspelled field never turns into a silently
 unanswered question.
+
+## Field text and state names
+
+- `GET /profile-fields` returns each field with its `question`, optional `hint`, answer `options`
+  and `integer` flag, in every available language. Clients pick the language and fall back to `en`.
+- `GET /states` returns `names` (the state's name in other languages) next to `name`.
+- A number that must be whole (`integer`) is rejected with `expected a whole number` when it is not.
+- `nextQuestions` lists fields by how many schemes each can settle. Equal counts keep the order in
+  which the rules ask for them.

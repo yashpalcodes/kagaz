@@ -117,3 +117,33 @@ excludes: [central.other_scheme]
 - If a state overlay replaces the excluded central scheme, the exclusion applies to the overlay.
 - Add an exclusion only when the scheme's official source states it. No exclusions are seeded
   yet because none of the current sources confirms one.
+
+## Profile fields and their text
+
+`data/profile_fields.json` lists the questions the wizard can ask. Each field carries the text the
+person sees, so the frontend contains no question wording:
+
+```json
+{
+  "id": "area_type",
+  "type": "enum",
+  "label": "Area",
+  "values": ["rural", "urban"],
+  "question": { "en": "Do you live in a village or in a city?", "kn": "...", "hi": "..." },
+  "hint": { "en": "Optional help shown under the question" },
+  "options": { "rural": { "en": "Village (rural area)", "kn": "...", "hi": "..." } }
+}
+```
+
+- `question` is required. Enum fields need an `options` entry for every value.
+- `en` is required everywhere. `kn` and `hi` are optional, and the app falls back to English.
+- `integer: true` on a number field means whole numbers only. The wizard and the API both enforce it.
+- `npm run data:report` lists any text that still lacks a translation.
+
+State names can be given in other languages in `state.yaml`:
+
+```yaml
+names:
+  kn: ಕರ್ನಾಟಕ
+  hi: कर्नाटक
+```

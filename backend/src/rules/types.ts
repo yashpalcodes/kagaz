@@ -12,6 +12,9 @@ export type Rule = { all: Rule[] } | { any: Rule[] } | { not: Rule } | Condition
 
 export type FieldType = "number" | "boolean" | "enum";
 
+/** Text keyed by language code. "en" is required, other languages are optional. */
+export type Translations = Record<string, string>;
+
 export interface FieldDef {
   id: string;
   type: FieldType;
@@ -20,6 +23,14 @@ export interface FieldDef {
   min?: number;
   max?: number;
   values?: string[];
+  /** Number fields only: the answer must be a whole number. */
+  integer?: boolean;
+  /** The question the wizard asks, addressed to the person. */
+  question?: Translations;
+  /** Optional help shown under the question. */
+  hint?: Translations;
+  /** Enum fields only: the label of each allowed value. */
+  options?: Record<string, Translations>;
 }
 
 export type RuleMode = "and" | "replace";

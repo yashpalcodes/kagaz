@@ -5,6 +5,8 @@ export interface StateMeta {
   name: string;
   status: StateStatus;
   languages: string[];
+  /** Optional names in other languages, keyed by language code. */
+  names?: Record<string, string>;
 }
 
 export interface DocumentTypeDef {

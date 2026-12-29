@@ -59,3 +59,21 @@ describe("validateProfile", () => {
     }
   });
 });
+
+describe("whole-number fields", () => {
+  const whole = new Map<string, FieldDef>([
+    ["age", { id: "age", type: "number", label: "Age", integer: true }],
+    ["land", { id: "land", type: "number", label: "Land" }],
+  ]);
+
+  it("rejects a fraction when the field must be a whole number", () => {
+    expect(validateProfile({ age: 12.5 }, whole).errors).toEqual([
+      "profile.age: expected a whole number",
+    ]);
+    expect(validateProfile({ age: 12 }, whole).errors).toEqual([]);
+  });
+
+  it("allows a fraction on other number fields", () => {
+    expect(validateProfile({ land: 2.5 }, whole).errors).toEqual([]);
+  });
+});

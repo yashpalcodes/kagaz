@@ -6,32 +6,115 @@
       "label": "Age",
       "unit": "years",
       "min": 0,
-      "max": 120
+      "max": 120,
+      "question": {
+        "en": "How old are you?",
+        "kn": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?",
+        "hi": "आपकी उम्र कितनी है?"
+      },
+      "integer": true
     },
     {
       "id": "gender",
       "type": "enum",
       "label": "Gender",
-      "values": ["male", "female", "other"]
+      "values": ["male", "female", "other"],
+      "question": {
+        "en": "What is your gender?",
+        "kn": "ನಿಮ್ಮ ಲಿಂಗ ಯಾವುದು?",
+        "hi": "आपका लिंग क्या है?"
+      },
+      "options": {
+        "male": {
+          "en": "Male",
+          "kn": "ಪುರುಷ",
+          "hi": "पुरुष"
+        },
+        "female": {
+          "en": "Female",
+          "kn": "ಮಹಿಳೆ",
+          "hi": "महिला"
+        },
+        "other": {
+          "en": "Other",
+          "kn": "ಇತರೆ",
+          "hi": "अन्य"
+        }
+      }
     },
     {
       "id": "annual_family_income",
       "type": "number",
       "label": "Annual family income",
       "unit": "INR",
-      "min": 0
+      "min": 0,
+      "question": {
+        "en": "What is your family's total income in one year?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಒಂದು ವರ್ಷದ ಒಟ್ಟು ಆದಾಯ ಎಷ್ಟು?",
+        "hi": "आपके परिवार की साल भर की कुल आमदनी कितनी है?"
+      },
+      "hint": {
+        "en": "Add up what everyone in the household earns in 12 months, in rupees.",
+        "kn": "ಮನೆಯ ಎಲ್ಲರ 12 ತಿಂಗಳ ಗಳಿಕೆಯನ್ನು ಕೂಡಿಸಿ, ರೂಪಾಯಿಗಳಲ್ಲಿ.",
+        "hi": "घर के सभी लोगों की 12 महीने की कमाई जोड़ें, रुपयों में।"
+      },
+      "integer": true
     },
     {
       "id": "social_category",
       "type": "enum",
       "label": "Social category",
-      "values": ["general", "obc", "sc", "st"]
+      "values": ["general", "obc", "sc", "st"],
+      "question": {
+        "en": "Which social category do you belong to?",
+        "kn": "ನೀವು ಯಾವ ಸಾಮಾಜಿಕ ವರ್ಗಕ್ಕೆ ಸೇರಿದವರು?",
+        "hi": "आप किस सामाजिक वर्ग से हैं?"
+      },
+      "options": {
+        "general": {
+          "en": "General",
+          "kn": "ಸಾಮಾನ್ಯ",
+          "hi": "सामान्य"
+        },
+        "obc": {
+          "en": "OBC (Other Backward Classes)",
+          "kn": "ಒಬಿಸಿ (ಇತರೆ ಹಿಂದುಳಿದ ವರ್ಗಗಳು)",
+          "hi": "ओबीसी (अन्य पिछड़ा वर्ग)"
+        },
+        "sc": {
+          "en": "SC (Scheduled Caste)",
+          "kn": "ಎಸ್‌ಸಿ (ಪರಿಶಿಷ್ಟ ಜಾತಿ)",
+          "hi": "एससी (अनुसूचित जाति)"
+        },
+        "st": {
+          "en": "ST (Scheduled Tribe)",
+          "kn": "ಎಸ್‌ಟಿ (ಪರಿಶಿಷ್ಟ ಪಂಗಡ)",
+          "hi": "एसटी (अनुसूचित जनजाति)"
+        }
+      }
     },
     {
       "id": "area_type",
       "type": "enum",
       "label": "Area",
-      "values": ["rural", "urban"]
+      "values": ["rural", "urban"],
+      "question": {
+        "en": "Do you live in a village or in a city?",
+        "kn": "ನೀವು ಹಳ್ಳಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಾ ಅಥವಾ ನಗರದಲ್ಲಿಯೇ?",
+        "hi": "आप गाँव में रहते हैं या शहर में?"
+      },
+      "options": {
+        "rural": {
+          "en": "Village (rural area)",
+          "kn": "ಹಳ್ಳಿ (ಗ್ರಾಮೀಣ ಪ್ರದೇಶ)",
+          "hi": "गाँव (ग्रामीण क्षेत्र)"
+        },
+        "urban": {
+          "en": "City or town (urban area)",
+          "kn": "ನಗರ ಅಥವಾ ಪಟ್ಟಣ (ನಗರ ಪ್ರದೇಶ)",
+          "hi": "शहर या कस्बा (शहरी क्षेत्र)"
+        }
+      }
     },
     {
       "id": "occupation",
@@ -46,56 +129,197 @@
         "unemployed",
         "homemaker",
         "other"
-      ]
+      ],
+      "question": {
+        "en": "What work do you mainly do?",
+        "kn": "ನೀವು ಮುಖ್ಯವಾಗಿ ಯಾವ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ?",
+        "hi": "आप मुख्य रूप से क्या काम करते हैं?"
+      },
+      "options": {
+        "farmer": {
+          "en": "Farmer",
+          "kn": "ರೈತ",
+          "hi": "किसान"
+        },
+        "agricultural_labourer": {
+          "en": "Farm labourer",
+          "kn": "ಕೃಷಿ ಕಾರ್ಮಿಕ",
+          "hi": "खेतिहर मज़दूर"
+        },
+        "student": {
+          "en": "Student",
+          "kn": "ವಿದ್ಯಾರ್ಥಿ",
+          "hi": "विद्यार्थी"
+        },
+        "self_employed": {
+          "en": "Self-employed or own business",
+          "kn": "ಸ್ವಯಂ ಉದ್ಯೋಗ ಅಥವಾ ಸ್ವಂತ ವ್ಯಾಪಾರ",
+          "hi": "स्वरोज़गार या अपना काम"
+        },
+        "salaried": {
+          "en": "Salaried job",
+          "kn": "ಸಂಬಳದ ಉದ್ಯೋಗ",
+          "hi": "नौकरीपेशा (वेतन वाली नौकरी)"
+        },
+        "unemployed": {
+          "en": "Not working, looking for work",
+          "kn": "ಕೆಲಸವಿಲ್ಲ, ಕೆಲಸ ಹುಡುಕುತ್ತಿದ್ದೇನೆ",
+          "hi": "काम नहीं है, काम की तलाश में"
+        },
+        "homemaker": {
+          "en": "Homemaker",
+          "kn": "ಗೃಹಿಣಿ ಅಥವಾ ಮನೆಯ ಕೆಲಸ",
+          "hi": "गृहिणी या घर संभालने वाले"
+        },
+        "other": {
+          "en": "Something else",
+          "kn": "ಬೇರೆ",
+          "hi": "कुछ और"
+        }
+      }
     },
     {
       "id": "marital_status",
       "type": "enum",
       "label": "Marital status",
-      "values": ["unmarried", "married", "widowed", "divorced"]
+      "values": ["unmarried", "married", "widowed", "divorced"],
+      "question": {
+        "en": "What is your marital status?",
+        "kn": "ನಿಮ್ಮ ವೈವಾಹಿಕ ಸ್ಥಿತಿ ಏನು?",
+        "hi": "आपकी वैवाहिक स्थिति क्या है?"
+      },
+      "options": {
+        "unmarried": {
+          "en": "Unmarried",
+          "kn": "ಅವಿವಾಹಿತ",
+          "hi": "अविवाहित"
+        },
+        "married": {
+          "en": "Married",
+          "kn": "ವಿವಾಹಿತ",
+          "hi": "विवाहित"
+        },
+        "widowed": {
+          "en": "Widowed",
+          "kn": "ವಿಧವೆ ಅಥವಾ ವಿಧುರ",
+          "hi": "विधवा या विधुर"
+        },
+        "divorced": {
+          "en": "Divorced or separated",
+          "kn": "ವಿಚ್ಛೇದಿತ ಅಥವಾ ಬೇರ್ಪಟ್ಟವರು",
+          "hi": "तलाकशुदा या अलग रहने वाले"
+        }
+      }
     },
     {
       "id": "education_level",
       "type": "enum",
       "label": "Current education level",
-      "values": ["none", "school", "undergraduate", "postgraduate"]
+      "values": ["none", "school", "undergraduate", "postgraduate"],
+      "question": {
+        "en": "What is your current level of education?",
+        "kn": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಶಿಕ್ಷಣದ ಮಟ್ಟ ಯಾವುದು?",
+        "hi": "आपकी पढ़ाई का वर्तमान स्तर क्या है?"
+      },
+      "options": {
+        "none": {
+          "en": "No schooling",
+          "kn": "ಶಾಲೆಗೆ ಹೋಗಿಲ್ಲ",
+          "hi": "स्कूल नहीं गए"
+        },
+        "school": {
+          "en": "School",
+          "kn": "ಶಾಲೆ",
+          "hi": "स्कूल"
+        },
+        "undergraduate": {
+          "en": "College (degree or diploma)",
+          "kn": "ಕಾಲೇಜು (ಪದವಿ ಅಥವಾ ಡಿಪ್ಲೊಮಾ)",
+          "hi": "कॉलेज (डिग्री या डिप्लोमा)"
+        },
+        "postgraduate": {
+          "en": "Postgraduate",
+          "kn": "ಸ್ನಾತಕೋತ್ತರ",
+          "hi": "स्नातकोत्तर"
+        }
+      }
     },
     {
       "id": "owns_agricultural_land",
       "type": "boolean",
-      "label": "Owns agricultural land"
+      "label": "Owns agricultural land",
+      "question": {
+        "en": "Does your family own agricultural land?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಕೃಷಿ ಜಮೀನು ಇದೆಯೇ?",
+        "hi": "क्या आपके परिवार के पास खेती की ज़मीन है?"
+      }
     },
     {
       "id": "land_holding_acres",
       "type": "number",
       "label": "Land holding",
       "unit": "acres",
-      "min": 0
+      "min": 0,
+      "question": {
+        "en": "How much land does your family own, in acres?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಬಳಿ ಎಷ್ಟು ಜಮೀನು ಇದೆ (ಎಕರೆಗಳಲ್ಲಿ)?",
+        "hi": "आपके परिवार के पास कितनी ज़मीन है (एकड़ में)?"
+      }
     },
     {
       "id": "has_ration_card",
       "type": "boolean",
-      "label": "Has a ration card"
+      "label": "Has a ration card",
+      "question": {
+        "en": "Does your family have a ration card?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಪಡಿತರ ಚೀಟಿ ಇದೆಯೇ?",
+        "hi": "क्या आपके परिवार के पास राशन कार्ड है?"
+      }
     },
     {
       "id": "is_bpl_household",
       "type": "boolean",
-      "label": "Belongs to a BPL household"
+      "label": "Belongs to a BPL household",
+      "question": {
+        "en": "Is your family a BPL (Below Poverty Line) household?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬ ಬಿಪಿಎಲ್ (ಬಡತನ ರೇಖೆಗಿಂತ ಕೆಳಗಿನ) ಕುಟುಂಬವೇ?",
+        "hi": "क्या आपका परिवार बीपीएल (गरीबी रेखा से नीचे) है?"
+      },
+      "hint": {
+        "en": "Your ration card or BPL card shows this. If you are not sure, skip the question.",
+        "kn": "ನಿಮ್ಮ ಪಡಿತರ ಚೀಟಿ ಅಥವಾ ಬಿಪಿಎಲ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಇದು ತಿಳಿಯುತ್ತದೆ. ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಬಿಟ್ಟುಬಿಡಿ.",
+        "hi": "आपके राशन कार्ड या बीपीएल कार्ड से पता चलता है। पक्का न पता हो तो छोड़ दें।"
+      }
     },
     {
       "id": "has_bank_account",
       "type": "boolean",
-      "label": "Has a bank account"
+      "label": "Has a bank account",
+      "question": {
+        "en": "Do you have a bank or post office account?",
+        "kn": "ನಿಮಗೆ ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿ ಖಾತೆ ಇದೆಯೇ?",
+        "hi": "क्या आपका बैंक या डाकघर में खाता है?"
+      }
     },
     {
       "id": "owns_pucca_house",
       "type": "boolean",
-      "label": "Owns a pucca house"
+      "label": "Owns a pucca house",
+      "question": {
+        "en": "Does your family own a pucca (concrete) house?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಪಕ್ಕಾ (ಕಾಂಕ್ರೀಟ್) ಮನೆ ಇದೆಯೇ?",
+        "hi": "क्या आपके परिवार के पास पक्का मकान है?"
+      }
     },
     {
       "id": "has_disability",
       "type": "boolean",
-      "label": "Has a disability"
+      "label": "Has a disability",
+      "question": {
+        "en": "Do you have a disability?",
+        "kn": "ನಿಮಗೆ ಯಾವುದಾದರೂ ಅಂಗವೈಕಲ್ಯ ಇದೆಯೇ?",
+        "hi": "क्या आपको कोई दिव्यांगता है?"
+      }
     },
     {
       "id": "disability_percent",
@@ -103,61 +327,129 @@
       "label": "Disability percentage",
       "unit": "%",
       "min": 0,
-      "max": 100
+      "max": 100,
+      "question": {
+        "en": "What disability percentage is written on your certificate?",
+        "kn": "ನಿಮ್ಮ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಅಂಗವೈಕಲ್ಯದ ಶೇಕಡಾವಾರು ಎಷ್ಟು ಬರೆದಿದೆ?",
+        "hi": "आपके प्रमाण पत्र पर दिव्यांगता कितने प्रतिशत लिखी है?"
+      },
+      "integer": true
     },
     {
       "id": "pays_income_tax",
       "type": "boolean",
-      "label": "Pays income tax"
+      "label": "Pays income tax",
+      "question": {
+        "en": "Do you pay income tax?",
+        "kn": "ನೀವು ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸುತ್ತೀರಾ?",
+        "hi": "क्या आप आयकर (इनकम टैक्स) देते हैं?"
+      }
     },
     {
       "id": "has_lpg_connection",
       "type": "boolean",
-      "label": "Household already has an LPG connection"
+      "label": "Household already has an LPG connection",
+      "question": {
+        "en": "Does your household already have an LPG gas connection?",
+        "kn": "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಈಗಾಗಲೇ ಎಲ್‌ಪಿಜಿ ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ಇದೆಯೇ?",
+        "hi": "क्या आपके घर में पहले से एलपीजी गैस कनेक्शन है?"
+      }
     },
     {
       "id": "has_girl_child_under_10",
       "type": "boolean",
-      "label": "Has a girl child below 10 years"
+      "label": "Has a girl child below 10 years",
+      "question": {
+        "en": "Is there a girl child below 10 years in your family?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ 10 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ವಯಸ್ಸಿನ ಹೆಣ್ಣುಮಗು ಇದೆಯೇ?",
+        "hi": "क्या आपके परिवार में 10 साल से छोटी कोई बेटी है?"
+      }
     },
     {
       "id": "is_pregnant_or_lactating",
       "type": "boolean",
-      "label": "Pregnant or breastfeeding"
+      "label": "Pregnant or breastfeeding",
+      "question": {
+        "en": "Are you pregnant or breastfeeding?",
+        "kn": "ನೀವು ಗರ್ಭಿಣಿಯೇ ಅಥವಾ ಮಗುವಿಗೆ ಎದೆಹಾಲು ಉಣಿಸುತ್ತಿದ್ದೀರಾ?",
+        "hi": "क्या आप गर्भवती हैं या बच्चे को स्तनपान करा रही हैं?"
+      }
     },
     {
       "id": "is_first_living_child",
       "type": "boolean",
-      "label": "Expecting or nursing the first living child of the family"
+      "label": "Expecting or nursing the first living child of the family",
+      "question": {
+        "en": "Is this your family's first living child?",
+        "kn": "ಇದು ನಿಮ್ಮ ಕುಟುಂಬದ ಮೊದಲ ಜೀವಂತ ಮಗುವೇ?",
+        "hi": "क्या यह आपके परिवार का पहला जीवित बच्चा है?"
+      }
     },
     {
       "id": "is_government_employee",
       "type": "boolean",
-      "label": "In regular employment with Central or State Government or a PSU"
+      "label": "In regular employment with Central or State Government or a PSU",
+      "question": {
+        "en": "Do you have a regular job with the government or a public sector company?",
+        "kn": "ನಿಮಗೆ ಸರ್ಕಾರಿ ಅಥವಾ ಸಾರ್ವಜನಿಕ ವಲಯದ ಕಂಪನಿಯಲ್ಲಿ ಖಾಯಂ ಉದ್ಯೋಗ ಇದೆಯೇ?",
+        "hi": "क्या आपकी सरकारी या सरकारी कंपनी में नियमित नौकरी है?"
+      }
     },
     {
       "id": "highest_earner_monthly_income",
       "type": "number",
       "label": "Monthly income of the highest-earning household member",
       "unit": "INR",
-      "min": 0
+      "min": 0,
+      "question": {
+        "en": "What is the monthly income of the highest earner in your household?",
+        "kn": "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಗಳಿಸುವವರ ತಿಂಗಳ ಆದಾಯ ಎಷ್ಟು?",
+        "hi": "आपके घर में सबसे ज़्यादा कमाने वाले व्यक्ति की महीने की आमदनी कितनी है?"
+      },
+      "hint": {
+        "en": "Only that one person's earnings for a month, in rupees.",
+        "kn": "ಆ ಒಬ್ಬ ವ್ಯಕ್ತಿಯ ತಿಂಗಳ ಗಳಿಕೆ ಮಾತ್ರ, ರೂಪಾಯಿಗಳಲ್ಲಿ.",
+        "hi": "सिर्फ़ उस एक व्यक्ति की महीने की कमाई, रुपयों में।"
+      },
+      "integer": true
     },
     {
       "id": "is_head_of_family_on_ration_card",
       "type": "boolean",
-      "label": "Registered as the head of the family on the ration card"
+      "label": "Registered as the head of the family on the ration card",
+      "question": {
+        "en": "Is your name on the ration card as the head of the family?",
+        "kn": "ಪಡಿತರ ಚೀಟಿಯಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥರಾಗಿ ಇದೆಯೇ?",
+        "hi": "क्या राशन कार्ड में आपका नाम परिवार की मुखिया के रूप में दर्ज है?"
+      }
     },
     {
       "id": "family_pays_income_tax_or_gst",
       "type": "boolean",
-      "label": "Applicant or spouse pays income tax or files GST returns"
+      "label": "Applicant or spouse pays income tax or files GST returns",
+      "question": {
+        "en": "Do you or your spouse pay income tax or file GST returns?",
+        "kn": "ನೀವು ಅಥವಾ ನಿಮ್ಮ ಸಂಗಾತಿ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸುತ್ತೀರಾ ಅಥವಾ ಜಿಎಸ್‌ಟಿ ರಿಟರ್ನ್ ಸಲ್ಲಿಸುತ್ತೀರಾ?",
+        "hi": "क्या आप या आपके पति/पत्नी आयकर देते हैं या जीएसटी रिटर्न भरते हैं?"
+      }
     },
     {
       "id": "average_monthly_electricity_units",
       "type": "number",
       "label": "Average monthly household electricity use",
       "unit": "units",
-      "min": 0
+      "min": 0,
+      "question": {
+        "en": "How many units of electricity does your home use in a month, on average?",
+        "kn": "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ತಿಂಗಳಿಗೆ ಸರಾಸರಿ ಎಷ್ಟು ಯೂನಿಟ್ ವಿದ್ಯುತ್ ಬಳಕೆಯಾಗುತ್ತದೆ?",
+        "hi": "आपके घर में हर महीने औसतन कितनी यूनिट बिजली खर्च होती है?"
+      },
+      "hint": {
+        "en": "Look at your electricity bill. Use is shown in units (kWh).",
+        "kn": "ವಿದ್ಯುತ್ ಬಿಲ್‌ನಲ್ಲಿ ನೋಡಿ. ಬಳಕೆಯನ್ನು ಯೂನಿಟ್‌ಗಳಲ್ಲಿ (kWh) ತೋರಿಸಲಾಗಿರುತ್ತದೆ.",
+        "hi": "बिजली के बिल में देखें। खपत यूनिट (kWh) में लिखी होती है।"
+      },
+      "integer": true
     }
   ]
 }

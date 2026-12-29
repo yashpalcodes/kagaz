@@ -10,3 +10,4 @@ export type { Tri, Profile, ProfileValue } from "./evaluate";
 export { explainRule } from "./explain";
 export type { Reason, RuleExplanation } from "./explain";
 export { describeReason, describeCondition, formatValue } from "./describe";
+export { validateProfileFields, missingTranslations, TEXT_LANGUAGES } from "./fields";
