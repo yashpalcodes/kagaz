@@ -1,0 +1,97 @@
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api/client";
+import type { EligibilityResponse, FieldDef, StateInfo } from "../api/types";
+import {
+  answerQuestion,
+  answersKey,
+  chooseScreen,
+  chooseState,
+  editQuestion,
+  goBack,
+  initialFlow,
+  pendingQuestions,
+  skipQuestion,
+  type Answer,
+  type FlowState,
+  type Screen,
+} from "./flow";
+
+export type Catalog =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ready"; states: StateInfo[]; fields: Map<string, FieldDef> };
+
+export interface Counts {
+  eligible: number;
+  possible: number;
+}
+
+/** Holds the wizard's state and talks to the API. All question logic lives in flow.ts. */
+export function useWizard() {
+  const [flow, setFlow] = useState<FlowState>(initialFlow);
+  const [catalog, setCatalog] = useState<Catalog>({ status: "loading" });
+  const [result, setResult] = useState<{ key: string; data: EligibilityResponse } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
+  const [eligibilityAttempt, setEligibilityAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setCatalog({ status: "loading" });
+    Promise.all([api.states(controller.signal), api.fields(controller.signal)])
+      .then(([states, fields]) =>
+        setCatalog({
+          status: "ready",
+          states,
+          fields: new Map(fields.map((f) => [f.id, f] as const)),
+        }),
+      )
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalog({ status: "error" });
+      });
+    return () => controller.abort();
+  }, [catalogAttempt]);
+
+  const key = flow.stateCode === null ? null : answersKey(flow.stateCode, flow.answers);
+
+  useEffect(() => {
+    if (key === null || flow.stateCode === null) return;
+    const controller = new AbortController();
+    setFailed(false);
+    api
+      .eligibility(flow.stateCode, { ...flow.answers }, controller.signal)
+      .then((data) => setResult({ key, data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [key, eligibilityAttempt]);
+
+  // A response is only used for the exact answers it was asked about.
+  const loaded = key !== null && result?.key === key ? result.data : null;
+  const pending = loaded ? pendingQuestions(flow, loaded.nextQuestions) : null;
+  const screen: Screen = chooseScreen(flow, pending, failed);
+  const counts: Counts | null = loaded
+    ? { eligible: loaded.eligible.length, possible: loaded.possible.length }
+    : null;
+
+  const retry = useCallback(() => {
+    if (catalog.status === "error") setCatalogAttempt((n) => n + 1);
+    else setEligibilityAttempt((n) => n + 1);
+  }, [catalog.status]);
+
+  return {
+    flow,
+    catalog,
+    screen,
+    counts,
+    retry,
+    actions: {
+      chooseState: (code: string) => setFlow((f) => chooseState(f, code)),
+      answer: (field: string, value: Answer) => setFlow((f) => answerQuestion(f, field, value)),
+      skip: (field: string) => setFlow((f) => skipQuestion(f, field)),
+      back: () => setFlow((f) => goBack(f)),
+      edit: (field: string) => setFlow((f) => editQuestion(f, field)),
+    },
+  };
+}

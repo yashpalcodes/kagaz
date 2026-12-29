@@ -8,12 +8,49 @@
   },
   "home": {
     "start": "Start",
-    "comingSoon": "The questions will appear here soon.",
     "disclaimer": "Scheme rules change. Always confirm at the issuing office before applying."
   },
   "status": {
     "checking": "Checking service...",
     "online": "Service connected",
     "offline": "Service not reachable"
+  },
+  "wizard": {
+    "stateTitle": "Which state do you live in?",
+    "stateHelp": "We will show the schemes of your state and of the Central Government.",
+    "schemeCount_one": "{{count}} scheme",
+    "schemeCount_other": "{{count}} schemes",
+    "loading": "Loading...",
+    "error": "Could not reach the service. Check your connection and try again.",
+    "retry": "Try again",
+    "yes": "Yes",
+    "no": "No",
+    "next": "Next",
+    "back": "Back",
+    "skip": "I don't know, skip",
+    "startOver": "Start over",
+    "progress": "Question {{position}} of about {{total}}",
+    "units": {
+      "years": "years",
+      "acres": "acres",
+      "units": "units"
+    },
+    "errors": {
+      "required": "Please enter a number.",
+      "number": "Enter digits only.",
+      "whole": "Enter a whole number.",
+      "min": "Must be at least {{min}}.",
+      "max": "Must be at most {{max}}."
+    }
+  },
+  "review": {
+    "title": "Check your answers",
+    "intro": "Change anything that is wrong. Questions you skipped can stay unanswered.",
+    "empty": "You have not answered any question yet.",
+    "change": "Change",
+    "skipped": "Skipped",
+    "summary": "Schemes you qualify for: {{eligible}}. Schemes that may apply: {{possible}}.",
+    "submit": "See my schemes",
+    "submitSoon": "The results screen arrives in the next update."
   }
 }

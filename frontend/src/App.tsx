@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiStatus } from "./components/ApiStatus";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { Wizard } from "./components/Wizard";
+import { primaryButton } from "./components/ui";
 
 export default function App() {
   const { t } = useTranslation();
+  const [started, setStarted] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -12,16 +16,19 @@ export default function App() {
         <LanguageSwitcher />
       </header>
 
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-6 p-6">
-        <p className="text-xl leading-relaxed">{t("app.tagline")}</p>
-        <button
-          type="button"
-          disabled
-          className="min-h-14 rounded-xl bg-brand px-6 text-lg font-semibold text-white disabled:opacity-60"
-        >
-          {t("home.start")}
-        </button>
-        <p className="text-slate-600">{t("home.comingSoon")}</p>
+      <main
+        className={`mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 p-6 ${started ? "" : "justify-center"}`}
+      >
+        {started ? (
+          <Wizard onExit={() => setStarted(false)} />
+        ) : (
+          <>
+            <p className="text-xl leading-relaxed">{t("app.tagline")}</p>
+            <button type="button" onClick={() => setStarted(true)} className={primaryButton}>
+              {t("home.start")}
+            </button>
+          </>
+        )}
       </main>
 
       <footer className="flex flex-col gap-2 border-t border-slate-200 p-4">

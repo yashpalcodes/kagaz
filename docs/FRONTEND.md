@@ -109,3 +109,42 @@ the health check itself (no backend needed) and writes `frontend/public/screensh
 The first run needs the browser once: `npm exec -w frontend -- playwright install chromium`.
 
 Screenshots are excluded from the service worker cache, because only the install dialog reads them.
+
+## Intake wizard
+
+One question per screen. The screens are: state, question (repeated), review.
+frontend/src/
+api/ types and a small fetch client for /states, /profile-fields, /eligibility
+wizard/
+flow.ts all question logic as pure functions (no React, no network)
+useWizard.ts state, API calls and which screen to show
+number.ts reading a typed number (commas allowed, min, max, whole numbers)
+text.ts picking text in the chosen language, formatting answers
+components/ StateStep, QuestionStep, ReviewStep, Progress, Wizard
+
+### How the questions are chosen
+
+After every answer the app sends the answers so far to `POST /eligibility` and asks the first
+field from `nextQuestions` that has not been answered or skipped. That list is ranked by how many
+schemes a field can still settle, and fields that no remaining scheme needs are left out. A male
+applicant is never asked about pregnancy, for example. The progress text is therefore "about N":
+the total shrinks as schemes are settled.
+
+### Back, Skip and Change
+
+- **Skip** leaves the field unanswered and does not ask it again. The schemes that need it show up
+  later as "may apply", never as "not eligible".
+- **Back** undoes the last question and shows it again with its old answer selected. From the first
+  question it returns to the state screen.
+- **Change** on the review screen asks one question again and keeps everything else. Back cancels it.
+
+### Text and accessibility
+
+Question text, hints, answer labels and state names come from the API (the `data/` files), in the
+chosen language with English as the fallback. Interface text (buttons, errors) is in
+`i18n/locales`. Focus moves to the heading of every new screen, choices are real buttons with
+`aria-pressed`, number errors are announced with `role="alert"` and linked to the input, and the
+progress bar has a text value.
+
+Answers are kept in memory only. They are cleared when the page is closed. Saving them on
+the device comes with the checklist work.
