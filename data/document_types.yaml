@@ -4,33 +4,110 @@ document_types:
   - id: aadhaar
     name: Aadhaar card
     description: 12-digit identity number issued by UIDAI
+    text:
+      kn:
+        name: "ಆಧಾರ್ ಕಾರ್ಡ್"
+        description: "ಯುಐಡಿಎಐ ನೀಡುವ 12 ಅಂಕಿಯ ಗುರುತಿನ ಸಂಖ್ಯೆ"
+      hi:
+        name: "आधार कार्ड"
+        description: "यूआईडीएआई द्वारा जारी 12 अंकों की पहचान संख्या"
   - id: birth_certificate
     name: Birth certificate
     description: Proof of date of birth issued by the local registrar
+    text:
+      kn:
+        name: "ಜನನ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ಸ್ಥಳೀಯ ನೋಂದಣಾಧಿಕಾರಿ ನೀಡುವ ಹುಟ್ಟಿದ ದಿನಾಂಕದ ಪುರಾವೆ"
+      hi:
+        name: "जन्म प्रमाण पत्र"
+        description: "स्थानीय पंजीयक द्वारा जारी जन्म तिथि का प्रमाण"
   - id: school_certificate
     name: School certificate
     description: School leaving certificate or marks card
+    text:
+      kn:
+        name: "ಶಾಲಾ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ಶಾಲೆ ಬಿಟ್ಟ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಅಂಕಪಟ್ಟಿ"
+      hi:
+        name: "स्कूल प्रमाण पत्र"
+        description: "स्कूल छोड़ने का प्रमाण पत्र या अंकतालिका"
   - id: voter_id
     name: Voter ID card
     description: Election photo identity card (EPIC)
+    text:
+      kn:
+        name: "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ"
+        description: "ಚುನಾವಣಾ ಆಯೋಗ ನೀಡುವ ಭಾವಚಿತ್ರದ ಗುರುತಿನ ಚೀಟಿ (ಎಪಿಕ್)"
+      hi:
+        name: "मतदाता पहचान पत्र"
+        description: "चुनाव आयोग द्वारा जारी फोटो पहचान पत्र (एपिक)"
   - id: bank_account
     name: Bank account passbook
     description: Savings account passbook or statement
+    text:
+      kn:
+        name: "ಬ್ಯಾಂಕ್ ಖಾತೆ ಪಾಸ್‌ಬುಕ್"
+        description: "ಉಳಿತಾಯ ಖಾತೆಯ ಪಾಸ್‌ಬುಕ್ ಅಥವಾ ಸ್ಟೇಟ್‌ಮೆಂಟ್"
+      hi:
+        name: "बैंक खाता पासबुक"
+        description: "बचत खाते की पासबुक या स्टेटमेंट"
   - id: disability_certificate
     name: Disability certificate
     description: Disability certificate or UDID card
+    text:
+      kn:
+        name: "ಅಂಗವೈಕಲ್ಯ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ಅಂಗವೈಕಲ್ಯ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಯುಡಿಐಡಿ ಕಾರ್ಡ್"
+      hi:
+        name: "दिव्यांगता प्रमाण पत्र"
+        description: "दिव्यांगता प्रमाण पत्र या यूडीआईडी कार्ड"
   - id: ration_card
     name: Ration card
     description: Household card for subsidised food grains
+    text:
+      kn:
+        name: "ಪಡಿತರ ಚೀಟಿ"
+        description: "ರಿಯಾಯಿತಿ ದರದ ಆಹಾರ ಧಾನ್ಯಕ್ಕಾಗಿ ಕುಟುಂಬದ ಕಾರ್ಡ್"
+      hi:
+        name: "राशन कार्ड"
+        description: "सस्ते अनाज के लिए परिवार का कार्ड"
   - id: residence_certificate
     name: Residence certificate
     description: Proof of residence in the state
+    text:
+      kn:
+        name: "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ರಾಜ್ಯದಲ್ಲಿ ವಾಸಿಸುತ್ತಿರುವುದರ ಪುರಾವೆ"
+      hi:
+        name: "निवास प्रमाण पत्र"
+        description: "राज्य में रहने का प्रमाण"
   - id: income_certificate
     name: Income certificate
     description: Certified annual family income
+    text:
+      kn:
+        name: "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯದ ಪ್ರಮಾಣೀಕೃತ ದಾಖಲೆ"
+      hi:
+        name: "आय प्रमाण पत्र"
+        description: "परिवार की सालाना आय का प्रमाणित दस्तावेज़"
   - id: caste_certificate
     name: Caste certificate
     description: Certified social category (SC, ST or OBC)
+    text:
+      kn:
+        name: "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ"
+        description: "ಸಾಮಾಜಿಕ ವರ್ಗದ (ಎಸ್‌ಸಿ, ಎಸ್‌ಟಿ ಅಥವಾ ಒಬಿಸಿ) ಪ್ರಮಾಣೀಕೃತ ದಾಖಲೆ"
+      hi:
+        name: "जाति प्रमाण पत्र"
+        description: "सामाजिक वर्ग (एससी, एसटी या ओबीसी) का प्रमाणित दस्तावेज़"
   - id: land_record
     name: Land record (RTC)
     description: Record of rights for agricultural land
+    text:
+      kn:
+        name: "ಭೂ ದಾಖಲೆ (ಆರ್‌ಟಿಸಿ)"
+        description: "ಕೃಷಿ ಜಮೀನಿನ ಹಕ್ಕುಗಳ ದಾಖಲೆ"
+      hi:
+        name: "भूमि अभिलेख (आरटीसी)"
+        description: "खेती की ज़मीन के अधिकारों का रिकॉर्ड"

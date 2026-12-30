@@ -93,3 +93,10 @@ needed to describe them:
 Every scheme in an eligibility response carries `reasons`: the conditions behind its result as
 `{ field, op, expected, actual }`. `because` holds the same conditions as English sentences. Clients
 that translate use `reasons` with the field and option text from `GET /profile-fields`.
+
+## GET /documents?state=KA
+
+Every document that can be obtained in a state, with what a client needs to describe it:
+`type`, `name`, `description`, `text` (translated name and description per language), `issuer`,
+`issuerText` (the issuer's name per language), `portalUrl`, `validityMonths`, `verified` (the
+details were checked against a source) and `source` (`central` default or `state` variant).

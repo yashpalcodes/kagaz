@@ -5,28 +5,46 @@
 variants:
   - type: aadhaar
     issuer: Unique Identification Authority of India (UIDAI)
+    issuer_text:
+      kn: "ಭಾರತೀಯ ವಿಶಿಷ್ಟ ಗುರುತು ಪ್ರಾಧಿಕಾರ (ಯುಐಡಿಎಐ)"
+      hi: "भारतीय विशिष्ट पहचान प्राधिकरण (यूआईडीएआई)"
     portal_url: https://uidai.gov.in
 
   - type: birth_certificate
     issuer: Local registrar of births and deaths (gram panchayat or municipality)
+    issuer_text:
+      kn: "ಸ್ಥಳೀಯ ಜನನ ಮತ್ತು ಮರಣ ನೋಂದಣಾಧಿಕಾರಿ (ಗ್ರಾಮ ಪಂಚಾಯತಿ ಅಥವಾ ನಗರ ಸಂಸ್ಥೆ)"
+      hi: "स्थानीय जन्म-मृत्यु पंजीयक (ग्राम पंचायत या नगर पालिका)"
     portal_url: https://crsorgi.gov.in
 
   - type: school_certificate
     issuer: School last attended or the education board
+    issuer_text:
+      kn: "ಕೊನೆಯದಾಗಿ ಓದಿದ ಶಾಲೆ ಅಥವಾ ಶಿಕ್ಷಣ ಮಂಡಳಿ"
+      hi: "आख़िरी बार पढ़ा हुआ स्कूल या शिक्षा बोर्ड"
 
   - type: voter_id
     issuer: Election Commission of India
+    issuer_text:
+      kn: "ಭಾರತೀಯ ಚುನಾವಣಾ ಆಯೋಗ"
+      hi: "भारत निर्वाचन आयोग"
     portal_url: https://voters.eci.gov.in
     prerequisites:
       - [aadhaar, birth_certificate]
 
   - type: bank_account
     issuer: Any scheduled bank or post office
+    issuer_text:
+      kn: "ಯಾವುದೇ ಅಧಿಸೂಚಿತ ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿ"
+      hi: "कोई भी अनुसूचित बैंक या डाकघर"
     prerequisites:
       - [aadhaar, voter_id]
 
   - type: disability_certificate
     issuer: Designated medical authority
+    issuer_text:
+      kn: "ನಿಗದಿತ ವೈದ್ಯಕೀಯ ಪ್ರಾಧಿಕಾರ"
+      hi: "निर्धारित चिकित्सा प्राधिकरण"
     portal_url: https://www.swavlambancard.gov.in
     prerequisites:
       - [aadhaar]

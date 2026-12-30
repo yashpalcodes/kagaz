@@ -8,3 +8,5 @@ export type { DocumentPlan, PlanStep } from "./plan";
 export { renderPlan } from "./renderPlan";
 export { mergePlans } from "./merge";
 export type { MergedPlan, MergedStep, SchemeDocuments } from "./merge";
+export { documentInfos } from "./documentInfo";
+export type { DocumentInfo } from "./documentInfo";

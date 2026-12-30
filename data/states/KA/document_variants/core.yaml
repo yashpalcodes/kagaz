@@ -3,18 +3,27 @@
 variants:
   - type: ration_card
     issuer: Department of Food, Civil Supplies and Consumer Affairs, Karnataka
+    issuer_text:
+      kn: "ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ, ಕರ್ನಾಟಕ"
+      hi: "खाद्य, नागरिक आपूर्ति एवं उपभोक्ता मामलों का विभाग, कर्नाटक"
     portal_url: https://ahara.kar.nic.in
     prerequisites:
       - [aadhaar]
 
   - type: residence_certificate
     issuer: Revenue Department (Tahsildar), Karnataka
+    issuer_text:
+      kn: "ಕಂದಾಯ ಇಲಾಖೆ (ತಹಶೀಲ್ದಾರ್), ಕರ್ನಾಟಕ"
+      hi: "राजस्व विभाग (तहसीलदार), कर्नाटक"
     portal_url: https://nadakacheri.karnataka.gov.in
     prerequisites:
       - [aadhaar, ration_card]
 
   - type: income_certificate
     issuer: Revenue Department (Tahsildar), Karnataka
+    issuer_text:
+      kn: "ಕಂದಾಯ ಇಲಾಖೆ (ತಹಶೀಲ್ದಾರ್), ಕರ್ನಾಟಕ"
+      hi: "राजस्व विभाग (तहसीलदार), कर्नाटक"
     portal_url: https://nadakacheri.karnataka.gov.in
     prerequisites:
       - [aadhaar]
@@ -22,6 +31,9 @@ variants:
 
   - type: caste_certificate
     issuer: Revenue Department (Tahsildar), Karnataka
+    issuer_text:
+      kn: "ಕಂದಾಯ ಇಲಾಖೆ (ತಹಶೀಲ್ದಾರ್), ಕರ್ನಾಟಕ"
+      hi: "राजस्व विभाग (तहसीलदार), कर्नाटक"
     portal_url: https://nadakacheri.karnataka.gov.in
     prerequisites:
       - [aadhaar]
@@ -29,4 +41,7 @@ variants:
 
   - type: land_record
     issuer: Revenue Department, Karnataka (Bhoomi)
+    issuer_text:
+      kn: "ಕಂದಾಯ ಇಲಾಖೆ, ಕರ್ನಾಟಕ (ಭೂಮಿ)"
+      hi: "राजस्व विभाग, कर्नाटक (भूमि)"
     portal_url: https://landrecords.karnataka.gov.in

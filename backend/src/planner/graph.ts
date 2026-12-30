@@ -5,6 +5,8 @@ export interface DocumentNode {
   type: string;
   name: string;
   issuer: string;
+  /** The issuer's name in other languages, keyed by language code. */
+  issuerText?: Record<string, string>;
   portalUrl?: string;
   validityMonths?: number;
   /** True when the variant carries both a source URL and a verification date. */

@@ -1,3 +1,4 @@
+import { missingDocumentText } from "./validateDocumentText";
 import { missingSchemeText } from "./validateSchemeText";
 import { loadProfileFields, missingTranslations } from "../rules/fields";
 import { writeFile } from "node:fs/promises";
@@ -40,6 +41,10 @@ const schemeGaps = Object.entries(missingSchemeText(schemes))
   .map(([lang, keys]) => `${lang} ${keys.length}`)
   .join(", ");
 console.log(`Missing translations of scheme text: ${schemeGaps}`);
+const documentGaps = Object.entries(missingDocumentText(pack))
+  .map(([lang, keys]) => `${lang} ${keys.length}`)
+  .join(", ");
+console.log(`Missing translations of document text: ${documentGaps}`);
 
 if (stale.length === 0) {
   console.log(`Freshness: every scheme was verified within ${DEFAULT_MAX_AGE_DAYS} days.`);

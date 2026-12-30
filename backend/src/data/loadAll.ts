@@ -7,6 +7,7 @@ import type { DataPack } from "./types";
 import { validateDataPack } from "./validate";
 import { validateDocumentCoverage } from "./validateCoverage";
 import { validateSchemeData } from "./validateSchemeData";
+import { validateDocumentText } from "./validateDocumentText";
 import { validateSchemeText } from "./validateSchemeText";
 
 export interface LoadedData {
@@ -29,6 +30,7 @@ export async function loadAndValidate(dataDir = DATA_DIR): Promise<LoadedData> {
     ...validateSchemeData(schemes, typeIds, fields),
     ...validateDocumentCoverage(pack, schemes),
     ...validateSchemeText(schemes),
+    ...validateDocumentText(pack),
   ];
   return { pack, schemes, errors };
 }

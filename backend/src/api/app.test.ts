@@ -243,3 +243,27 @@ describe("structured reasons", () => {
     ]);
   });
 });
+
+describe("GET /documents", () => {
+  it("returns every document of the state with text in each language", async () => {
+    const res = await request(app).get("/documents?state=KA");
+    expect(res.status).toBe(200);
+    expect(res.body.state).toBe("KA");
+    expect(res.body.documents).toHaveLength(11);
+
+    const income = res.body.documents.find(
+      (d: { type: string }) => d.type === "income_certificate",
+    );
+    expect(income).toMatchObject({ name: "Income certificate", source: "state", verified: false });
+    expect(income.issuer).toContain("Tahsildar");
+    expect(income.issuerText.kn).toContain("ತಹಶೀಲ್ದಾರ್");
+    expect(income.text.hi.name).toBe("आय प्रमाण पत्र");
+    expect(income.portalUrl).toMatch(/^https:\/\//);
+  });
+
+  it("requires a known state", async () => {
+    const res = await request(app).get("/documents?state=ZZ");
+    expect(res.status).toBe(400);
+    expect(res.body.error.details).toEqual(['state: unknown state "ZZ". Available: KA']);
+  });
+});

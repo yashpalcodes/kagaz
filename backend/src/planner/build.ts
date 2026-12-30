@@ -15,6 +15,7 @@ export function buildDocumentGraph(pack: DataPack, stateCode: string): DocumentG
       type: v.type,
       name: names.get(v.type) ?? v.type,
       issuer: v.issuer,
+      issuerText: v.issuer_text,
       portalUrl: v.portal_url,
       validityMonths: v.validity_months,
       verified: Boolean(v.source_url && v.last_verified),

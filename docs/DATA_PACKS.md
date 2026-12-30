@@ -174,3 +174,27 @@ text:
 - Use the `caveat` for what a person must know that the rule cannot express: conditions checked
   at the office, groups that also qualify, amounts that vary by state.
 - Text for a scheme id that does not exist in the same folder is an error.
+
+## Document text
+
+Document names and issuers are shown to people, so they are translated in the data:
+
+```yaml
+# data/document_types.yaml
+- id: income_certificate
+  name: Income certificate
+  description: Certified annual family income
+  text:
+    kn: { name: "...", description: "..." }
+    hi: { name: "...", description: "..." }
+
+# data/states/KA/document_variants/*.yaml
+- type: income_certificate
+  issuer: Revenue Department (Tahsildar), Karnataka
+  issuer_text:
+    kn: "..."
+    hi: "..."
+```
+
+English comes from `name`, `description` and `issuer`. Other languages are optional and fall back to
+English, and `npm run data:report` lists what is missing. Portal links are not translated.

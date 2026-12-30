@@ -3,6 +3,7 @@ import { applicableSchemes } from "../eligibility/evaluateSchemes";
 import { recommend } from "../eligibility/recommend";
 import { schemeInfos } from "../eligibility/schemeInfo";
 import { summarizeEligibility } from "../eligibility/summary";
+import { documentInfos } from "../planner/documentInfo";
 import { PlanError } from "../planner/plan";
 import type { AppContext } from "./context";
 import { ApiError, errorBody } from "./errors";
@@ -56,6 +57,12 @@ export function createApp(ctx: AppContext, options: AppOptions = {}): Express {
 
   app.get("/profile-fields", (_req, res) => {
     res.json({ fields: [...ctx.fields.values()] });
+  });
+
+  app.get("/documents", (req, res) => {
+    const state = parseStateQuery(req.query.state, ctx);
+    const graph = ctx.graphs.get(state);
+    res.json({ state, documents: graph ? documentInfos(graph, ctx.pack) : [] });
   });
 
   app.get("/schemes", (req, res) => {
