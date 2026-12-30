@@ -73,3 +73,23 @@ unanswered question.
 - A number that must be whole (`integer`) is rejected with `expected a whole number` when it is not.
 - `nextQuestions` lists fields by how many schemes each can settle. Equal counts keep the order in
   which the rules ask for them.
+
+## GET /schemes?state=KA
+
+The schemes that apply in a state (a state version replaces its central parent), with everything
+needed to describe them:
+
+| Field                              | Content                                                              |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| `id`, `level`, `state`, `category` | Identity. `state` is null for central schemes                        |
+| `name`, `benefit`                  | English name and benefit (an overlay inherits its parent's)          |
+| `text`                             | `summary`, `caveat` and translated `name` and `benefit` per language |
+| `sourceUrl`, `lastVerified`        | Where the rule was checked and when                                  |
+| `applyPortal`, `nodalAgency`       | Where to apply and who runs it, when known                           |
+| `replaces`                         | The central scheme this one replaces                                 |
+
+## Reasons
+
+Every scheme in an eligibility response carries `reasons`: the conditions behind its result as
+`{ field, op, expected, actual }`. `because` holds the same conditions as English sentences. Clients
+that translate use `reasons` with the field and option text from `GET /profile-fields`.

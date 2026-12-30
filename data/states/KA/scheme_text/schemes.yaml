@@ -1,0 +1,60 @@
+# Short plain-language text of each scheme, in the languages of the app.
+# English: summary and caveat. Other languages: name, summary, benefit and caveat.
+# The long description in ../schemes stays the reference record.
+text:
+  KA.gruha_lakshmi:
+    en:
+      summary: ₹2,000 every month to the woman who is the head of the family on the ration card.
+      caveat: Families where the woman or her husband pays income tax or files GST returns are excluded. Lists are re-checked from time to time.
+    kn:
+      name: ಗೃಹ ಲಕ್ಷ್ಮಿ
+      summary: ಪಡಿತರ ಚೀಟಿಯಲ್ಲಿ ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥೆಯಾಗಿರುವ ಮಹಿಳೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ₹2,000.
+      benefit: ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥೆಗೆ ತಿಂಗಳಿಗೆ ₹2,000
+      caveat: ಮಹಿಳೆ ಅಥವಾ ಆಕೆಯ ಪತಿ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸುವ ಅಥವಾ ಜಿಎಸ್‌ಟಿ ರಿಟರ್ನ್ ಸಲ್ಲಿಸುವ ಕುಟುಂಬಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ. ಪಟ್ಟಿಗಳನ್ನು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.
+    hi:
+      name: गृह लक्ष्मी
+      summary: राशन कार्ड में परिवार की मुखिया महिला को हर महीने ₹2,000।
+      benefit: परिवार की मुखिया को ₹2,000 प्रति माह
+      caveat: जिन परिवारों में महिला या उसके पति आयकर देते हैं या जीएसटी रिटर्न भरते हैं, वे इसमें शामिल नहीं हैं। सूचियों की समय-समय पर दोबारा जाँच होती है।
+  KA.gruha_jyothi:
+    en:
+      summary: Free electricity for homes that use less than 200 units a month on average.
+      caveat: Free units are your 12-month average plus 10 percent, up to 200 units a month. A month above that is billed in full. Tenants can apply.
+    kn:
+      name: ಗೃಹ ಜ್ಯೋತಿ
+      summary: ತಿಂಗಳಿಗೆ ಸರಾಸರಿ 200 ಯೂನಿಟ್‌ಗಿಂತ ಕಡಿಮೆ ವಿದ್ಯುತ್ ಬಳಸುವ ಮನೆಗಳಿಗೆ ಉಚಿತ ವಿದ್ಯುತ್.
+      benefit: ಉಚಿತ ಯೂನಿಟ್‌ಗಳವರೆಗೆ ಶೂನ್ಯ ವಿದ್ಯುತ್ ಬಿಲ್ (ತಿಂಗಳಿಗೆ ಗರಿಷ್ಠ 200 ಯೂನಿಟ್)
+      caveat: ಉಚಿತ ಯೂನಿಟ್‌ಗಳು ನಿಮ್ಮ 12 ತಿಂಗಳ ಸರಾಸರಿಗೆ 10 ಶೇಕಡಾ ಸೇರಿಸಿದಷ್ಟು, ತಿಂಗಳಿಗೆ ಗರಿಷ್ಠ 200 ಯೂನಿಟ್ ವರೆಗೆ. ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಳಸಿದ ತಿಂಗಳು ಪೂರ್ಣ ಬಿಲ್ ಪಾವತಿಸಬೇಕು. ಬಾಡಿಗೆದಾರರೂ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು.
+    hi:
+      name: गृह ज्योति
+      summary: जिन घरों में हर महीने औसतन 200 यूनिट से कम बिजली खर्च होती है, उनके लिए मुफ़्त बिजली।
+      benefit: मुफ़्त यूनिट तक बिजली का बिल शून्य (महीने में अधिकतम 200 यूनिट)
+      caveat: मुफ़्त यूनिट आपकी 12 महीने की औसत खपत में 10 प्रतिशत जोड़कर तय होती हैं, महीने में अधिकतम 200 यूनिट तक। उससे ज़्यादा खर्च वाले महीने का पूरा बिल देना होता है। किराएदार भी आवेदन कर सकते हैं।
+  KA.shakti:
+    en:
+      summary: Free travel for women on ordinary and express government buses within Karnataka.
+      caveat: Luxury, AC and sleeper buses and routes outside Karnataka are not covered. Transgender persons are also covered but cannot be checked here yet.
+    kn:
+      name: ಶಕ್ತಿ
+      summary: ಕರ್ನಾಟಕದೊಳಗೆ ಸಾಮಾನ್ಯ ಮತ್ತು ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಸರ್ಕಾರಿ ಬಸ್‌ಗಳಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಉಚಿತ ಪ್ರಯಾಣ.
+      benefit: ನಾಲ್ಕು ರಾಜ್ಯ ಸಾರಿಗೆ ನಿಗಮಗಳ ನಗರ, ಸಾಮಾನ್ಯ ಮತ್ತು ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಬಸ್‌ಗಳಲ್ಲಿ ಉಚಿತ ಪ್ರಯಾಣ
+      caveat: ಐಷಾರಾಮಿ, ಹವಾನಿಯಂತ್ರಿತ ಮತ್ತು ಸ್ಲೀಪರ್ ಬಸ್‌ಗಳು ಹಾಗೂ ಕರ್ನಾಟಕದ ಹೊರಗಿನ ಮಾರ್ಗಗಳು ಇದರಲ್ಲಿ ಸೇರುವುದಿಲ್ಲ. ತೃತೀಯ ಲಿಂಗಿಗಳಿಗೂ ಈ ಸೌಲಭ್ಯ ಇದೆ, ಆದರೆ ಅದನ್ನು ಇಲ್ಲಿ ಇನ್ನೂ ಪರಿಶೀಲಿಸಲಾಗುವುದಿಲ್ಲ.
+    hi:
+      name: शक्ति
+      summary: कर्नाटक के भीतर साधारण और एक्सप्रेस सरकारी बसों में महिलाओं के लिए मुफ़्त यात्रा।
+      benefit: चारों राज्य परिवहन निगमों की शहरी, साधारण और एक्सप्रेस बसों में मुफ़्त यात्रा
+      caveat: लग्ज़री, एसी और स्लीपर बसें तथा कर्नाटक के बाहर के रूट इसमें शामिल नहीं हैं। ट्रांसजेंडर व्यक्ति भी इसके दायरे में हैं, पर यहाँ उनकी जाँच अभी संभव नहीं है।
+  KA.ignoaps:
+    en:
+      summary: Monthly pension for people aged 60 and above from poor (BPL) households, with Karnataka's income limit.
+      caveat: Karnataka's family income limit is ₹1.20 lakh a year. The pension continues only after field verification, and the state adds its own top-up.
+    kn:
+      name: ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ (ಐಜಿಎನ್‌ಒಎಪಿಎಸ್), ಕರ್ನಾಟಕ
+      summary: ಬಡತನ ರೇಖೆಗಿಂತ ಕೆಳಗಿನ (ಬಿಪಿಎಲ್) ಕುಟುಂಬಗಳ 60 ವರ್ಷ ಮತ್ತು ಮೇಲ್ಪಟ್ಟವರಿಗೆ ಮಾಸಿಕ ಪಿಂಚಣಿ, ಕರ್ನಾಟಕದ ಆದಾಯ ಮಿತಿಯೊಂದಿಗೆ.
+      benefit: "ಕೇಂದ್ರದ ಸಹಾಯ: 60-79 ವರ್ಷಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹200, 80+ ವರ್ಷಕ್ಕೆ ₹500, ಜೊತೆಗೆ ರಾಜ್ಯದ ಹೆಚ್ಚುವರಿ ಮೊತ್ತ"
+      caveat: ಕರ್ನಾಟಕದ ಕುಟುಂಬ ಆದಾಯ ಮಿತಿ ವರ್ಷಕ್ಕೆ ₹1.20 ಲಕ್ಷ. ಕ್ಷೇತ್ರ ಪರಿಶೀಲನೆಯ ನಂತರವೇ ಪಿಂಚಣಿ ಮುಂದುವರಿಯುತ್ತದೆ ಮತ್ತು ರಾಜ್ಯ ತನ್ನ ಹೆಚ್ಚುವರಿ ಮೊತ್ತವನ್ನು ಸೇರಿಸುತ್ತದೆ.
+    hi:
+      name: वृद्धावस्था पेंशन (आईजीएनओएपीएस), कर्नाटक
+      summary: गरीबी रेखा से नीचे (बीपीएल) परिवारों के 60 साल और उससे ऊपर के लोगों के लिए मासिक पेंशन, कर्नाटक की आय सीमा के साथ।
+      benefit: "केंद्र की सहायता: 60-79 साल पर ₹200 महीना, 80+ पर ₹500 महीना, साथ में राज्य की ओर से अतिरिक्त राशि"
+      caveat: कर्नाटक में परिवार की आय सीमा साल में ₹1.20 लाख है। मौके पर जाँच के बाद ही पेंशन जारी रहती है, और राज्य अपनी ओर से अतिरिक्त राशि जोड़ता है।

@@ -103,3 +103,19 @@ export function parsePlan(body: unknown, ctx: AppContext): PlanRequest {
   if (errors.length > 0 || !graph) fail(errors);
   return { ...common, graph, owned, includePossible };
 }
+
+/** Reads a required state code from a query string. */
+export function parseStateQuery(value: unknown, ctx: AppContext): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new ApiError(400, "invalid_request", "The request is not valid", [
+      "state: required, a state code such as KA",
+    ]);
+  }
+  const state = value.trim().toUpperCase();
+  if (!ctx.graphs.has(state)) {
+    throw new ApiError(400, "invalid_request", "The request is not valid", [
+      `state: unknown state "${value}". Available: ${[...ctx.graphs.keys()].sort().join(", ")}`,
+    ]);
+  }
+  return state;
+}

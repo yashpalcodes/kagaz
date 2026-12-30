@@ -196,3 +196,50 @@ describe("errors", () => {
     expect(code(res)).toBe("not_found");
   });
 });
+
+describe("GET /schemes", () => {
+  it("returns the schemes of a state with text, source and apply details", async () => {
+    const res = await request(app).get("/schemes?state=ka");
+    expect(res.status).toBe(200);
+    expect(res.body.state).toBe("KA");
+    expect(res.body.schemes).toHaveLength(12);
+
+    const ids = res.body.schemes.map((s: { id: string }) => s.id);
+    expect(ids).toContain("KA.ignoaps");
+    expect(ids).not.toContain("central.ignoaps");
+
+    const pension = res.body.schemes.find((s: { id: string }) => s.id === "KA.ignoaps");
+    expect(pension).toMatchObject({ level: "state", state: "KA", replaces: "central.ignoaps" });
+    expect(pension.benefit).toContain("₹200");
+    expect(pension.sourceUrl).toMatch(/^https:\/\//);
+    expect(pension.text.en.summary).toBeTruthy();
+    expect(pension.text.kn.name).toBeTruthy();
+    expect(pension.text.hi.caveat).toBeTruthy();
+  });
+
+  it("requires a known state", async () => {
+    const missing = await request(app).get("/schemes");
+    expect(missing.status).toBe(400);
+    expect(missing.body.error.details).toEqual(["state: required, a state code such as KA"]);
+
+    const unknown = await request(app).get("/schemes?state=ZZ");
+    expect(unknown.status).toBe(400);
+    expect(unknown.body.error.details).toEqual(['state: unknown state "ZZ". Available: KA']);
+  });
+});
+
+describe("structured reasons", () => {
+  it("sends each reason as data, so clients can translate it", async () => {
+    const res = await post("/eligibility", { state: "KA", profile: lakshmi });
+    const kisan = res.body.notEligible.find((e: { id: string }) => e.id === "central.pm_kisan");
+    expect(kisan.reasons).toEqual([
+      { field: "owns_agricultural_land", op: "eq", expected: true, actual: false },
+    ]);
+    const pension = res.body.eligible.find((e: { id: string }) => e.id === "KA.ignoaps");
+    expect(pension.reasons.map((r: { field: string }) => r.field).sort()).toEqual([
+      "age",
+      "annual_family_income",
+      "is_bpl_household",
+    ]);
+  });
+});

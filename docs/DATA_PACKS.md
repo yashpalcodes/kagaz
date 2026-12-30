@@ -147,3 +147,30 @@ names:
   kn: ಕರ್ನಾಟಕ
   hi: कर्नाटक
 ```
+
+## Scheme text
+
+The long `description` of a scheme is the reference record. What a person reads in the app is in
+`scheme_text/*.yaml`, next to the `schemes/` folder of the same scope
+(`data/central/scheme_text`, `data/states/<CODE>/scheme_text`):
+
+```yaml
+text:
+  central.pm_kisan:
+    en:
+      summary: Yearly income support for farmer families who own farm land.
+      caveat: Some exclusions are checked at registration.
+    kn:
+      name: ...
+      summary: ...
+      benefit: ...
+      caveat: ...
+```
+
+- Every scheme needs `en.summary`. English `name` and `benefit` come from the scheme record
+  (`name`, `benefit_summary`), so the English block only has `summary` and `caveat`.
+- Other languages can give `name`, `summary`, `benefit` and `caveat`. Anything missing falls back
+  to English. `npm run data:report` lists what is still untranslated.
+- Use the `caveat` for what a person must know that the rule cannot express: conditions checked
+  at the office, groups that also qualify, amounts that vary by state.
+- Text for a scheme id that does not exist in the same folder is an error.

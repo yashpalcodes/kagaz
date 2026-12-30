@@ -1,5 +1,13 @@
 import type { SchemeRuleSource } from "../rules/types";
 
+/** Text of a scheme in one language. English name and benefit come from the scheme record itself. */
+export interface SchemeText {
+  name?: string;
+  summary?: string;
+  benefit?: string;
+  caveat?: string;
+}
+
 export interface SchemeDef extends SchemeRuleSource {
   name: string;
   level: "central" | "state";
@@ -16,6 +24,8 @@ export interface SchemeDef extends SchemeRuleSource {
   documents?: string[][];
   /** Schemes whose benefits cannot be combined with this one. Treated as symmetric. */
   excludes?: string[];
+  /** Short text per language, loaded from the scheme_text folder next to the schemes. */
+  text?: Record<string, SchemeText>;
 }
 
 /** A scheme together with the folder it was loaded from ("central" or a state code). */

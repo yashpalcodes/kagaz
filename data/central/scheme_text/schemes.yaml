@@ -1,0 +1,130 @@
+# Short plain-language text of each scheme, in the languages of the app.
+# English: summary and caveat. Other languages: name, summary, benefit and caveat.
+# The long description in ../schemes stays the reference record.
+text:
+  central.pm_kisan:
+    en:
+      summary: Yearly income support for farmer families who own farm land.
+      caveat: Some exclusions, such as institutional landholders and higher-income pensioners, are checked at registration.
+    kn:
+      name: ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ
+      summary: ಕೃಷಿ ಜಮೀನು ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ವರ್ಷಕ್ಕೆ ಆದಾಯ ಬೆಂಬಲ.
+      benefit: ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಸಮಾನ ಕಂತುಗಳಲ್ಲಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ
+      caveat: ಸಂಸ್ಥಾತ್ಮಕ ಭೂಮಾಲೀಕರು ಮತ್ತು ಹೆಚ್ಚು ಆದಾಯದ ಪಿಂಚಣಿದಾರರಂತಹ ಕೆಲವರನ್ನು ನೋಂದಣಿಯ ಸಮಯದಲ್ಲಿ ಹೊರಗಿಡಲಾಗುತ್ತದೆ.
+    hi:
+      name: पीएम-किसान सम्मान निधि
+      summary: खेती की ज़मीन वाले किसान परिवारों के लिए सालाना आय सहायता।
+      benefit: साल में ₹6,000, तीन बराबर किस्तों में बैंक खाते में
+      caveat: संस्थागत भूस्वामी और अधिक आय वाले पेंशनभोगी जैसे कुछ लोगों को पंजीकरण के समय बाहर रखा जाता है।
+  central.pmjay_vay_vandana:
+    en:
+      summary: Health insurance for everyone aged 70 and above, whatever the income.
+      caveat: Needs Aadhaar-based e-KYC. Families already covered under PM-JAY get a separate top-up for the senior member.
+    kn:
+      name: ಆಯುಷ್ಮಾನ್ ವಯ ವಂದನ (ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಪಿಎಂ-ಜೆಎವೈ)
+      summary: ಆದಾಯ ಎಷ್ಟೇ ಇರಲಿ, 70 ವರ್ಷ ಮತ್ತು ಮೇಲ್ಪಟ್ಟ ಎಲ್ಲರಿಗೂ ಆರೋಗ್ಯ ವಿಮೆ.
+      benefit: ವರ್ಷಕ್ಕೆ ₹5 ಲಕ್ಷದವರೆಗೆ, ಆಯ್ದ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ನಗದುರಹಿತ ಚಿಕಿತ್ಸೆ
+      caveat: ಆಧಾರ್ ಆಧಾರಿತ ಇ-ಕೆವೈಸಿ ಬೇಕು. ಈಗಾಗಲೇ ಪಿಎಂ-ಜೆಎವೈ ವ್ಯಾಪ್ತಿಯಲ್ಲಿರುವ ಕುಟುಂಬಗಳ ಹಿರಿಯ ಸದಸ್ಯರಿಗೆ ಪ್ರತ್ಯೇಕ ಹೆಚ್ಚುವರಿ ರಕ್ಷಣೆ ಸಿಗುತ್ತದೆ.
+    hi:
+      name: आयुष्मान वय वंदना (वरिष्ठ नागरिकों के लिए पीएम-जेएवाई)
+      summary: आमदनी चाहे जितनी हो, 70 साल और उससे ऊपर के सभी लोगों के लिए स्वास्थ्य बीमा।
+      benefit: साल में ₹5 लाख तक, सूचीबद्ध अस्पतालों में कैशलेस इलाज
+      caveat: आधार आधारित ई-केवाईसी ज़रूरी है। जिन परिवारों के पास पहले से पीएम-जेएवाई है, उनके वरिष्ठ सदस्य को अलग से अतिरिक्त कवर मिलता है।
+  central.ignoaps:
+    en:
+      summary: Monthly pension for people aged 60 and above from poor (BPL) households.
+      caveat: Many states add a top-up, so the final amount depends on your state.
+    kn:
+      name: ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ ಯೋಜನೆ
+      summary: ಬಡತನ ರೇಖೆಗಿಂತ ಕೆಳಗಿನ (ಬಿಪಿಎಲ್) ಕುಟುಂಬಗಳ 60 ವರ್ಷ ಮತ್ತು ಮೇಲ್ಪಟ್ಟವರಿಗೆ ಮಾಸಿಕ ಪಿಂಚಣಿ.
+      benefit: "ಕೇಂದ್ರದ ಸಹಾಯ: 60-79 ವರ್ಷಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹200, 80+ ವರ್ಷಕ್ಕೆ ₹500, ಜೊತೆಗೆ ರಾಜ್ಯದ ಹೆಚ್ಚುವರಿ ಮೊತ್ತ"
+      caveat: ಅನೇಕ ರಾಜ್ಯಗಳು ಹೆಚ್ಚುವರಿ ಮೊತ್ತ ಸೇರಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ಅಂತಿಮ ಮೊತ್ತ ನಿಮ್ಮ ರಾಜ್ಯವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ.
+    hi:
+      name: इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना
+      summary: गरीबी रेखा से नीचे (बीपीएल) परिवारों के 60 साल और उससे ऊपर के लोगों के लिए मासिक पेंशन।
+      benefit: "केंद्र की सहायता: 60-79 साल पर ₹200 महीना, 80+ पर ₹500 महीना, साथ में राज्य की ओर से अतिरिक्त राशि"
+      caveat: कई राज्य अपनी ओर से राशि जोड़ते हैं, इसलिए अंतिम राशि आपके राज्य पर निर्भर करती है।
+  central.atal_pension_yojana:
+    en:
+      summary: A pension you build with small monthly savings, for people aged 18 to 40 with a bank account.
+      caveat: People who pay or have paid income tax cannot join.
+    kn:
+      name: ಅಟಲ್ ಪಿಂಚಣಿ ಯೋಜನೆ
+      summary: ಬ್ಯಾಂಕ್ ಖಾತೆ ಇರುವ 18 ರಿಂದ 40 ವರ್ಷದವರು ಸಣ್ಣ ಮಾಸಿಕ ಉಳಿತಾಯದ ಮೂಲಕ ಪಡೆಯುವ ಪಿಂಚಣಿ.
+      benefit: 60 ವರ್ಷದ ನಂತರ ತಿಂಗಳಿಗೆ ₹1,000 ರಿಂದ ₹5,000 ಖಚಿತ ಪಿಂಚಣಿ, ಪಾವತಿಸಿದ ಮೊತ್ತಕ್ಕೆ ಅನುಗುಣವಾಗಿ
+      caveat: ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸುವ ಅಥವಾ ಈ ಹಿಂದೆ ಪಾವತಿಸಿದವರು ಸೇರಲು ಸಾಧ್ಯವಿಲ್ಲ.
+    hi:
+      name: अटल पेंशन योजना
+      summary: बैंक खाते वाले 18 से 40 साल के लोगों के लिए, छोटी मासिक बचत से बनने वाली पेंशन।
+      benefit: 60 साल के बाद ₹1,000 से ₹5,000 महीने की पक्की पेंशन, जमा की गई राशि के अनुसार
+      caveat: आयकर देने वाले या पहले दे चुके लोग इसमें शामिल नहीं हो सकते।
+  central.pmay_g:
+    en:
+      summary: Help to build a pucca house for rural families who have no house or live in a kutcha house.
+      caveat: This is only a first check. The final list comes from government surveys and is verified by the Gram Sabha. Some other conditions, such as owning a vehicle, are checked there.
+    kn:
+      name: ಪ್ರಧಾನ ಮಂತ್ರಿ ಆವಾಸ್ ಯೋಜನೆ - ಗ್ರಾಮೀಣ
+      summary: ಮನೆ ಇಲ್ಲದ ಅಥವಾ ಕಚ್ಚಾ ಮನೆಯಲ್ಲಿ ವಾಸಿಸುವ ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗೆ ಪಕ್ಕಾ ಮನೆ ಕಟ್ಟಲು ನೆರವು.
+      benefit: ಸಾಮಾನ್ಯ ಪ್ರದೇಶಗಳಲ್ಲಿ ₹1.20 ಲಕ್ಷ, ಈಶಾನ್ಯ ಮತ್ತು ಗುಡ್ಡಗಾಡು ರಾಜ್ಯಗಳಲ್ಲಿ ₹1.30 ಲಕ್ಷ
+      caveat: ಇದು ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ ಮಾತ್ರ. ಅಂತಿಮ ಪಟ್ಟಿ ಸರ್ಕಾರಿ ಸಮೀಕ್ಷೆಗಳಿಂದ ಬರುತ್ತದೆ ಮತ್ತು ಗ್ರಾಮ ಸಭೆ ಅದನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ವಾಹನ ಹೊಂದಿರುವುದು ಮುಂತಾದ ಇತರ ಷರತ್ತುಗಳನ್ನು ಅಲ್ಲಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.
+    hi:
+      name: प्रधानमंत्री आवास योजना - ग्रामीण
+      summary: बिना घर वाले या कच्चे घर में रहने वाले ग्रामीण परिवारों को पक्का घर बनाने में मदद।
+      benefit: सामान्य क्षेत्रों में ₹1.20 लाख, पूर्वोत्तर और पहाड़ी राज्यों में ₹1.30 लाख
+      caveat: यह सिर्फ़ शुरुआती जाँच है। अंतिम सूची सरकारी सर्वेक्षणों से बनती है और ग्राम सभा उसका सत्यापन करती है। वाहन होने जैसी दूसरी शर्तें वहीं जाँची जाती हैं।
+  central.pmuy:
+    en:
+      summary: A free LPG gas connection in the name of an adult woman, for poor households without one.
+      caveat: Other groups can also qualify, such as families with a 14-point poor-household declaration. Only BPL and SC/ST households are checked here.
+    kn:
+      name: ಪ್ರಧಾನ ಮಂತ್ರಿ ಉಜ್ವಲ ಯೋಜನೆ 2.0
+      summary: ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ಇಲ್ಲದ ಬಡ ಕುಟುಂಬಗಳಿಗೆ, ವಯಸ್ಕ ಮಹಿಳೆಯ ಹೆಸರಿನಲ್ಲಿ ಉಚಿತ ಎಲ್‌ಪಿಜಿ ಸಂಪರ್ಕ.
+      benefit: ಠೇವಣಿ ಇಲ್ಲದ ಎಲ್‌ಪಿಜಿ ಸಂಪರ್ಕ; ಉಜ್ವಲ 2.0 ಅಡಿಯಲ್ಲಿ ಸ್ಟೌ ಮತ್ತು ಮೊದಲ ರೀಫಿಲ್ ಉಚಿತ
+      caveat: ಇತರ ಗುಂಪುಗಳೂ ಅರ್ಹರಾಗಬಹುದು, ಉದಾಹರಣೆಗೆ 14 ಅಂಶಗಳ ಬಡ ಕುಟುಂಬ ಘೋಷಣೆ ನೀಡಿದವರು. ಇಲ್ಲಿ ಬಿಪಿಎಲ್ ಮತ್ತು ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಕುಟುಂಬಗಳನ್ನು ಮಾತ್ರ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.
+    hi:
+      name: प्रधानमंत्री उज्ज्वला योजना 2.0
+      summary: जिन गरीब परिवारों के पास गैस कनेक्शन नहीं है, उन्हें वयस्क महिला के नाम पर मुफ़्त एलपीजी कनेक्शन।
+      benefit: बिना जमा राशि के एलपीजी कनेक्शन; उज्ज्वला 2.0 में चूल्हा और पहला रिफ़िल मुफ़्त
+      caveat: दूसरे समूह भी पात्र हो सकते हैं, जैसे 14-बिंदु वाली गरीब परिवार घोषणा देने वाले। यहाँ सिर्फ़ बीपीएल और एससी/एसटी परिवार जाँचे गए हैं।
+  central.pmmvy:
+    en:
+      summary: Cash support for a pregnant or breastfeeding woman, for the family's first living child.
+      caveat: Women in regular Central or State Government or public sector jobs are excluded. Benefits for later children are not covered here.
+    kn:
+      name: ಪ್ರಧಾನ ಮಂತ್ರಿ ಮಾತೃ ವಂದನಾ ಯೋಜನೆ
+      summary: ಕುಟುಂಬದ ಮೊದಲ ಜೀವಂತ ಮಗುವಿಗೆ, ಗರ್ಭಿಣಿ ಅಥವಾ ಎದೆಹಾಲು ಉಣಿಸುವ ತಾಯಿಗೆ ನಗದು ನೆರವು.
+      benefit: ಮೊದಲ ಜೀವಂತ ಮಗುವಿಗೆ ₹5,000, ಎರಡು ಕಂತುಗಳಲ್ಲಿ
+      caveat: ಕೇಂದ್ರ ಅಥವಾ ರಾಜ್ಯ ಸರ್ಕಾರ ಅಥವಾ ಸಾರ್ವಜನಿಕ ವಲಯದಲ್ಲಿ ಖಾಯಂ ಉದ್ಯೋಗದಲ್ಲಿರುವ ಮಹಿಳೆಯರನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ. ನಂತರದ ಮಕ್ಕಳಿಗೆ ಸಿಗುವ ಸೌಲಭ್ಯಗಳನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ.
+    hi:
+      name: प्रधानमंत्री मातृ वंदना योजना
+      summary: परिवार के पहले जीवित बच्चे के लिए गर्भवती या स्तनपान कराने वाली महिला को नकद सहायता।
+      benefit: पहले जीवित बच्चे के लिए ₹5,000, दो किस्तों में
+      caveat: केंद्र या राज्य सरकार या सरकारी कंपनी में नियमित नौकरी करने वाली महिलाएँ इसमें शामिल नहीं हैं। बाद के बच्चों के लाभ यहाँ शामिल नहीं हैं।
+  central.sukanya_samriddhi:
+    en:
+      summary: A savings account for a girl child, opened by a parent or guardian before she turns 10.
+      caveat: Normally one account per girl and two per family. The interest rate is set by the Government every quarter.
+    kn:
+      name: ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ
+      summary: 10 ವರ್ಷ ತುಂಬುವ ಮೊದಲು ಪೋಷಕರು ಅಥವಾ ಪಾಲಕರು ಹೆಣ್ಣುಮಗುವಿಗಾಗಿ ತೆರೆಯುವ ಉಳಿತಾಯ ಖಾತೆ.
+      benefit: ಸರ್ಕಾರ ನಿಗದಿಪಡಿಸುವ ಬಡ್ಡಿ ದರ ಮತ್ತು ತೆರಿಗೆ ಸೌಲಭ್ಯ; ವರ್ಷಕ್ಕೆ ₹250 ರಿಂದ ₹1.5 ಲಕ್ಷದವರೆಗೆ ಠೇವಣಿ
+      caveat: ಸಾಮಾನ್ಯವಾಗಿ ಒಬ್ಬ ಹೆಣ್ಣುಮಗುವಿಗೆ ಒಂದು ಖಾತೆ, ಒಂದು ಕುಟುಂಬಕ್ಕೆ ಎರಡು. ಬಡ್ಡಿ ದರವನ್ನು ಸರ್ಕಾರ ಪ್ರತಿ ತ್ರೈಮಾಸಿಕದಲ್ಲಿ ನಿಗದಿಪಡಿಸುತ್ತದೆ.
+    hi:
+      name: सुकन्या समृद्धि योजना
+      summary: बेटी के 10 साल की होने से पहले माता-पिता या अभिभावक द्वारा खोला जाने वाला बचत खाता।
+      benefit: सरकार द्वारा तय ब्याज दर और कर लाभ; साल में ₹250 से ₹1.5 लाख तक जमा
+      caveat: आमतौर पर एक बेटी के लिए एक खाता और एक परिवार में दो खाते। ब्याज दर सरकार हर तिमाही तय करती है।
+  central.pmjdy:
+    en:
+      summary: A basic bank account with no minimum balance, for people who do not have one.
+      caveat: Bank branches have no age limit, while business-correspondent outlets need age 10 or above.
+    kn:
+      name: ಪ್ರಧಾನ ಮಂತ್ರಿ ಜನ ಧನ ಯೋಜನೆ
+      summary: ಬ್ಯಾಂಕ್ ಖಾತೆ ಇಲ್ಲದವರಿಗೆ, ಕನಿಷ್ಠ ಬಾಕಿ ಅಗತ್ಯವಿಲ್ಲದ ಮೂಲ ಬ್ಯಾಂಕ್ ಖಾತೆ.
+      benefit: ಶೂನ್ಯ ಬಾಕಿಯ ಉಳಿತಾಯ ಖಾತೆ, ರುಪೇ ಕಾರ್ಡ್ ಮತ್ತು ಅಪಘಾತ ವಿಮೆ
+      caveat: ಬ್ಯಾಂಕ್ ಶಾಖೆಗಳಲ್ಲಿ ವಯಸ್ಸಿನ ಮಿತಿ ಇಲ್ಲ, ಆದರೆ ಬ್ಯಾಂಕ್ ಮಿತ್ರ (ವ್ಯಾಪಾರ ಪ್ರತಿನಿಧಿ) ಕೇಂದ್ರಗಳಲ್ಲಿ 10 ವರ್ಷ ಅಥವಾ ಮೇಲ್ಪಟ್ಟವರಿಗೆ ಮಾತ್ರ.
+    hi:
+      name: प्रधानमंत्री जन धन योजना
+      summary: जिनका बैंक खाता नहीं है, उनके लिए बिना न्यूनतम बैलेंस वाला बुनियादी बैंक खाता।
+      benefit: ज़ीरो बैलेंस बचत खाता, रुपे कार्ड और दुर्घटना बीमा
+      caveat: बैंक शाखाओं में उम्र की कोई सीमा नहीं है, जबकि बैंक मित्र (व्यवसाय प्रतिनिधि) केंद्रों पर 10 साल या उससे ऊपर की उम्र चाहिए।

@@ -1,11 +1,12 @@
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import { applicableSchemes } from "../eligibility/evaluateSchemes";
 import { recommend } from "../eligibility/recommend";
+import { schemeInfos } from "../eligibility/schemeInfo";
 import { summarizeEligibility } from "../eligibility/summary";
 import { PlanError } from "../planner/plan";
 import type { AppContext } from "./context";
 import { ApiError, errorBody } from "./errors";
-import { parseEligibility, parsePlan } from "./request";
+import { parseEligibility, parsePlan, parseStateQuery } from "./request";
 
 export interface AppOptions {
   /** Origin allowed to call the API from a browser. Defaults to CORS_ORIGIN or the Vite dev server. */
@@ -55,6 +56,11 @@ export function createApp(ctx: AppContext, options: AppOptions = {}): Express {
 
   app.get("/profile-fields", (_req, res) => {
     res.json({ fields: [...ctx.fields.values()] });
+  });
+
+  app.get("/schemes", (req, res) => {
+    const state = parseStateQuery(req.query.state, ctx);
+    res.json({ state, schemes: schemeInfos(ctx.schemes, state) });
   });
 
   app.post("/eligibility", (req, res) => {

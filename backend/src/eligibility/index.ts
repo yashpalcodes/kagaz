@@ -9,3 +9,5 @@ export { summarizeEligibility } from "./summary";
 export type { EligibilitySummary } from "./summary";
 export { replacementMap, listReplacements } from "./evaluateSchemes";
 export type { Replacement } from "./evaluateSchemes";
+export { schemeInfos } from "./schemeInfo";
+export type { SchemeInfo } from "./schemeInfo";

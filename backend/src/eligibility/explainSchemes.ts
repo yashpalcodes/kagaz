@@ -1,7 +1,7 @@
 import type { SchemeDef } from "../data/schemeTypes";
 import { describeReason } from "../rules/describe";
 import type { Profile, Tri } from "../rules/evaluate";
-import { explainRule } from "../rules/explain";
+import { explainRule, type Reason } from "../rules/explain";
 import { resolveRule } from "../rules/resolve";
 import type { FieldDef } from "../rules/types";
 import { applicableSchemes } from "./evaluateSchemes";
@@ -13,6 +13,8 @@ export interface SchemeExplanation {
   result: Tri;
   /** English lines: conditions met (pass) or not met (fail). Empty when unknown. */
   because: string[];
+  /** The same conditions without text, for clients that translate them. */
+  reasons: Reason[];
   /** Profile fields still needed to settle an unknown result. */
   needs: string[];
 }
@@ -40,6 +42,7 @@ export function explainSchemes(
       level: s.level,
       result: e.result,
       because: e.reasons.map((r) => describeReason(r, fields, mode)),
+      reasons: e.reasons,
       needs: e.needs,
     };
   });
