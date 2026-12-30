@@ -5,29 +5,21 @@ import { formatAnswer, localized } from "../wizard/text";
 import type { Counts } from "../wizard/useWizard";
 import { primaryButton, secondaryButton } from "./ui";
 import { useFocusHeading } from "./useFocusHeading";
-
-const TRANSLATED_UNITS = new Set(["years", "acres", "units"]);
+import { useFormatContext } from "./useFormatContext";
 
 interface Props {
   flow: FlowState;
   fields: ReadonlyMap<string, FieldDef>;
   counts: Counts | null;
   onChange: (field: string) => void;
+  onSubmit: () => void;
   onBack: () => void;
 }
 
-export function ReviewStep({ flow, fields, counts, onChange, onBack }: Props) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage ?? "en";
+export function ReviewStep({ flow, fields, counts, onChange, onSubmit, onBack }: Props) {
+  const { t } = useTranslation();
+  const ctx = useFormatContext();
   const heading = useFocusHeading("review");
-
-  const context = {
-    lang,
-    yes: t("wizard.yes"),
-    no: t("wizard.no"),
-    unitName: (unit: string) =>
-      TRANSLATED_UNITS.has(unit) ? t(`wizard.units.${unit}`) : undefined,
-  };
 
   const rows = flow.history.flatMap((id) => {
     const field = fields.get(id);
@@ -36,8 +28,8 @@ export function ReviewStep({ flow, fields, counts, onChange, onBack }: Props) {
     return [
       {
         id,
-        question: localized(field.question, lang, field.label),
-        answer: value === undefined ? t("review.skipped") : formatAnswer(field, value, context),
+        question: localized(field.question, ctx.lang, field.label),
+        answer: value === undefined ? t("review.skipped") : formatAnswer(field, value, ctx),
         skipped: value === undefined,
       },
     ];
@@ -81,11 +73,15 @@ export function ReviewStep({ flow, fields, counts, onChange, onBack }: Props) {
         </ul>
       )}
 
-      <div className="flex flex-col gap-2">
-        <button type="button" disabled className={primaryButton}>
+      <div>
+        <button
+          type="button"
+          onClick={onSubmit}
+          disabled={counts === null}
+          className={primaryButton}
+        >
           {t("review.submit")}
         </button>
-        <p className="text-sm text-slate-600">{t("review.submitSoon")}</p>
       </div>
 
       <div>

@@ -50,7 +50,40 @@
     "change": "Change",
     "skipped": "Skipped",
     "summary": "Schemes you qualify for: {{eligible}}. Schemes that may apply: {{possible}}.",
-    "submit": "See my schemes",
-    "submitSoon": "The results screen arrives in the next update."
+    "submit": "See my schemes"
+  },
+  "results": {
+    "title": "Your schemes",
+    "intro": "This is a first check based on your answers. Confirm at the issuing office before applying.",
+    "qualifyTitle": "You qualify for ({{count}})",
+    "qualifyEmpty": "No scheme matched your answers so far.",
+    "possibleTitle": "May apply ({{count}})",
+    "possibleIntro": "We need a few more answers to know.",
+    "needsLabel": "To find out, we need:",
+    "answerMore": "Answer these questions",
+    "notTitle": "Do not qualify ({{count}})",
+    "notIntro": "Tap a scheme to see why.",
+    "whyQualify": "Why you qualify",
+    "whyNot": "Why not",
+    "yours": "Your answer",
+    "needed": "Needed",
+    "benefit": "Benefit",
+    "note": "Note",
+    "central": "Central Government",
+    "source": "Official source",
+    "apply": "Apply or learn more",
+    "checked": "Last checked: {{date}}",
+    "changeAnswers": "Change my answers",
+    "docsSoon": "Next update: the list of documents to collect, in order.",
+    "ops": {
+      "eq": "{{value}}",
+      "neq": "not {{value}}",
+      "lt": "below {{value}}",
+      "lte": "at most {{value}}",
+      "gt": "above {{value}}",
+      "gte": "at least {{value}}",
+      "in": "one of: {{value}}",
+      "not_in": "none of: {{value}}"
+    }
   }
 }

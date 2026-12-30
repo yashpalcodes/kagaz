@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
-import type { EligibilityResponse, FieldDef, StateInfo } from "../api/types";
+import type { EligibilityResponse, FieldDef, SchemeInfo, StateInfo } from "../api/types";
 import {
   answerQuestion,
   answersKey,
@@ -10,6 +10,7 @@ import {
   goBack,
   initialFlow,
   pendingQuestions,
+  reopenQuestions,
   skipQuestion,
   type Answer,
   type FlowState,
@@ -34,6 +35,11 @@ export function useWizard() {
   const [failed, setFailed] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [eligibilityAttempt, setEligibilityAttempt] = useState(0);
+  const [showResults, setShowResults] = useState(false);
+  const [infoState, setInfoState] = useState<{
+    code: string;
+    infos: Map<string, SchemeInfo>;
+  } | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,6 +73,20 @@ export function useWizard() {
     return () => controller.abort();
   }, [key, eligibilityAttempt]);
 
+  // Scheme details are only a nicety. When they cannot be loaded the results use the names alone.
+  useEffect(() => {
+    const code = flow.stateCode;
+    if (code === null) return;
+    const controller = new AbortController();
+    api
+      .schemes(code, controller.signal)
+      .then((list) => setInfoState({ code, infos: new Map(list.map((i) => [i.id, i] as const)) }))
+      .catch(() => {
+        if (!controller.signal.aborted) setInfoState({ code, infos: new Map() });
+      });
+    return () => controller.abort();
+  }, [flow.stateCode]);
+
   // A response is only used for the exact answers it was asked about.
   const loaded = key !== null && result?.key === key ? result.data : null;
   const pending = loaded ? pendingQuestions(flow, loaded.nextQuestions) : null;
@@ -74,24 +94,37 @@ export function useWizard() {
   const counts: Counts | null = loaded
     ? { eligible: loaded.eligible.length, possible: loaded.possible.length }
     : null;
+  const infos = infoState !== null && infoState.code === flow.stateCode ? infoState.infos : null;
 
   const retry = useCallback(() => {
     if (catalog.status === "error") setCatalogAttempt((n) => n + 1);
     else setEligibilityAttempt((n) => n + 1);
   }, [catalog.status]);
 
+  // Any change to the questions closes the results.
+  const change = (next: (f: FlowState) => FlowState) => {
+    setShowResults(false);
+    setFlow(next);
+  };
+
   return {
     flow,
     catalog,
     screen,
     counts,
+    eligibility: loaded,
+    infos,
+    showResults,
     retry,
     actions: {
-      chooseState: (code: string) => setFlow((f) => chooseState(f, code)),
-      answer: (field: string, value: Answer) => setFlow((f) => answerQuestion(f, field, value)),
-      skip: (field: string) => setFlow((f) => skipQuestion(f, field)),
-      back: () => setFlow((f) => goBack(f)),
-      edit: (field: string) => setFlow((f) => editQuestion(f, field)),
+      chooseState: (code: string) => change((f) => chooseState(f, code)),
+      answer: (field: string, value: Answer) => change((f) => answerQuestion(f, field, value)),
+      skip: (field: string) => change((f) => skipQuestion(f, field)),
+      back: () => change((f) => goBack(f)),
+      edit: (field: string) => change((f) => editQuestion(f, field)),
+      answerMore: (fields: string[]) => change((f) => reopenQuestions(f, fields)),
+      viewResults: () => setShowResults(true),
+      changeAnswers: () => setShowResults(false),
     },
   };
 }

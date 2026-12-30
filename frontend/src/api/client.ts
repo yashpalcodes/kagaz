@@ -1,4 +1,4 @@
-import type { EligibilityResponse, FieldDef, StateInfo } from "./types";
+import type { EligibilityResponse, FieldDef, SchemeInfo, StateInfo } from "./types";
 
 export const API_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
 
@@ -42,6 +42,11 @@ export const api = {
 
   fields: (signal?: AbortSignal) =>
     request<{ fields: FieldDef[] }>("/profile-fields", { signal }).then((r) => r.fields),
+
+  schemes: (state: string, signal?: AbortSignal) =>
+    request<{ schemes: SchemeInfo[] }>(`/schemes?state=${encodeURIComponent(state)}`, {
+      signal,
+    }).then((r) => r.schemes),
 
   eligibility: (
     state: string,

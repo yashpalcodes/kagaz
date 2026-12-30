@@ -2,12 +2,14 @@ import { useTranslation } from "react-i18next";
 import { prefillFor } from "../wizard/flow";
 import { useWizard } from "../wizard/useWizard";
 import { QuestionStep } from "./QuestionStep";
+import { ResultsStep } from "./ResultsStep";
 import { ReviewStep } from "./ReviewStep";
 import { StateStep } from "./StateStep";
 import { primaryButton } from "./ui";
 
 export function Wizard({ onExit }: { onExit: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage ?? "en";
   const wizard = useWizard();
   const { flow, catalog, screen, actions } = wizard;
 
@@ -34,15 +36,30 @@ export function Wizard({ onExit }: { onExit: () => void }) {
   } else if (screen.kind === "loading") {
     body = <p role="status">{t("wizard.loading")}</p>;
   } else if (screen.kind === "review") {
-    body = (
-      <ReviewStep
-        flow={flow}
-        fields={catalog.fields}
-        counts={wizard.counts}
-        onChange={actions.edit}
-        onBack={actions.back}
-      />
-    );
+    if (wizard.showResults && wizard.eligibility) {
+      const state = catalog.states.find((s) => s.code === flow.stateCode);
+      body = (
+        <ResultsStep
+          eligibility={wizard.eligibility}
+          infos={wizard.infos}
+          fields={catalog.fields}
+          stateLabel={state?.names?.[lang] || state?.name || flow.stateCode || ""}
+          onAnswerMore={actions.answerMore}
+          onChangeAnswers={actions.changeAnswers}
+        />
+      );
+    } else {
+      body = (
+        <ReviewStep
+          flow={flow}
+          fields={catalog.fields}
+          counts={wizard.counts}
+          onChange={actions.edit}
+          onSubmit={actions.viewResults}
+          onBack={actions.back}
+        />
+      );
+    }
   } else {
     const field = catalog.fields.get(screen.field);
     body = field ? (

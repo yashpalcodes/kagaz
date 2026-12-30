@@ -31,16 +31,56 @@ export interface NextQuestion {
   schemeIds: string[];
 }
 
-export interface SchemeBrief {
-  id: string;
-  name: string;
+export type Op = "eq" | "neq" | "lt" | "lte" | "gt" | "gte" | "in" | "not_in";
+
+export type Scalar = string | number | boolean;
+
+/** One condition behind a result, with the answer that was used. */
+export interface Reason {
+  field: string;
+  op: Op;
+  expected: Scalar | Array<string | number>;
+  actual: Scalar;
 }
 
-/** The part of POST /eligibility that the wizard uses. */
+export interface SchemeResult {
+  id: string;
+  name: string;
+  level: "central" | "state";
+  result: "pass" | "fail" | "unknown";
+  /** English sentences. The app renders `reasons` itself so it can translate them. */
+  because: string[];
+  reasons: Reason[];
+  /** Profile fields that would settle an unknown result. */
+  needs: string[];
+}
+
 export interface EligibilityResponse {
   state: string;
-  eligible: SchemeBrief[];
-  possible: SchemeBrief[];
-  notEligible: SchemeBrief[];
+  eligible: SchemeResult[];
+  possible: SchemeResult[];
+  notEligible: SchemeResult[];
   nextQuestions: NextQuestion[];
+}
+
+export interface SchemeText {
+  name?: string;
+  summary?: string;
+  benefit?: string;
+  caveat?: string;
+}
+
+export interface SchemeInfo {
+  id: string;
+  level: "central" | "state";
+  state: string | null;
+  category: string;
+  name: string;
+  benefit: string | null;
+  nodalAgency: string | null;
+  applyPortal: string | null;
+  sourceUrl: string;
+  lastVerified: string;
+  replaces: string | null;
+  text: Record<string, SchemeText>;
 }

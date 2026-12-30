@@ -148,3 +148,33 @@ progress bar has a text value.
 
 Answers are kept in memory only. They are cleared when the page is closed. Saving them on
 the device comes with the checklist work.
+
+## Results page
+
+Shown after the review, from "See my schemes". Three groups:
+
+- **You qualify for**: a card per scheme with its summary, benefit, a note (`caveat`), links to the
+  official source and the apply page, the date the rule was last checked, and a "Why you qualify"
+  section.
+- **May apply**: schemes that still need answers. Each card lists the questions that are missing, and
+  "Answer these questions" reopens the skipped ones so they are asked again.
+- **Do not qualify**: collapsed, one entry per scheme with "Why not".
+
+### Where the text comes from
+
+- Name, summary, benefit and note come from `GET /schemes` (the `scheme_text` data files), in the
+  chosen language with English as the fallback. If that request fails the page still works, using
+  scheme names from the eligibility response and without the extra details.
+- Reasons arrive as data (`{ field, op, expected, actual }`). The app renders each one as
+  "Your answer: 66 years · Needed: at least 60 years", using the translated question and answer
+  labels, so no English sentence is shown in Kannada or Hindi. The operator wording is in
+  `i18n/locales` under `results.ops`.
+- Dates show Latin digits in every language, for example `28 Nov 2026`.
+
+### Files
+
+components/ResultsStep.tsx page and groups
+components/SchemeCard.tsx one scheme
+components/ReasonList.tsx the conditions behind a result
+wizard/reasons.ts wording of a requirement
+wizard/schemeText.ts text in the chosen language, date format

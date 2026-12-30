@@ -141,3 +141,13 @@ export function answersKey(stateCode: string, answers: Readonly<Record<string, A
     Object.entries(answers).sort(([a], [b]) => a.localeCompare(b)),
   ]);
 }
+
+/** Makes skipped questions pending again, so they are asked once more. Answers are kept. */
+export function reopenQuestions(flow: FlowState, fields: readonly string[]): FlowState {
+  return {
+    ...flow,
+    skipped: flow.skipped.filter((f) => !fields.includes(f)),
+    forced: null,
+    fromReview: false,
+  };
+}
