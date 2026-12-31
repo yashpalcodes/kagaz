@@ -178,3 +178,26 @@ components/SchemeCard.tsx one scheme
 components/ReasonList.tsx the conditions behind a result
 wizard/reasons.ts wording of a requirement
 wizard/schemeText.ts text in the chosen language, date format
+
+## Action plan
+
+"See documents to collect" on the results page opens the plan, built by `POST /plan` from the same
+answers.
+
+- Documents are in **groups**. Group 1 can be started now, and later groups wait for earlier ones.
+  Documents in the same group can be pursued at the same time.
+- Each document shows what it is, which schemes need it, who issues it, the documents to get first,
+  how long it stays valid (when known), a link to the office or portal, and a note when its details
+  are not verified yet.
+- **I already have this** sends the document in `owned`, and the plan is rebuilt without it and
+  without what only it required. Owned documents move to "Documents you already have" and can be
+  unchecked. The previous plan stays visible while the new one loads.
+- **Also include documents for the schemes that may apply** sends `includePossible`.
+- Two planned schemes that cannot be combined show a warning with their names.
+
+Names, descriptions and issuers come from `GET /documents` in the chosen language, with English as
+the fallback. The warnings from the API are not shown, because they are English. The app builds
+them from structured data instead.
+
+Files: `components/PlanStep.tsx`, `wizard/planView.ts` (grouping), `wizard/documentText.ts`.
+Which documents the family holds is kept in memory for now. Saving it on the device comes next.

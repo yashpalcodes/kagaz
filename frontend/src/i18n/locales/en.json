@@ -74,7 +74,6 @@
     "apply": "Apply or learn more",
     "checked": "Last checked: {{date}}",
     "changeAnswers": "Change my answers",
-    "docsSoon": "Next update: the list of documents to collect, in order.",
     "ops": {
       "eq": "{{value}}",
       "neq": "not {{value}}",
@@ -84,6 +83,30 @@
       "gte": "at least {{value}}",
       "in": "one of: {{value}}",
       "not_in": "none of: {{value}}"
-    }
+    },
+    "docsButton": "See documents to collect"
+  },
+  "plan": {
+    "title": "Documents to collect",
+    "intro": "Follow this order. Documents in the same group can be started at the same time.",
+    "summary_one": "{{count}} document to collect",
+    "summary_other": "{{count}} documents to collect",
+    "empty": "You do not need to collect any document for the schemes above.",
+    "group": "Group {{number}}",
+    "waveFirst": "Start these now",
+    "waveLater": "Then, when the earlier ones are ready",
+    "neededFor": "Needed for",
+    "issuedBy": "Issued by",
+    "waitsFor": "Get these first",
+    "whereToApply": "Where to apply",
+    "validity_one": "Valid for {{count}} month",
+    "validity_other": "Valid for {{count}} months",
+    "unverified": "Details not yet verified. Confirm at the office.",
+    "haveIt": "I already have this",
+    "alreadyTitle": "Documents you already have",
+    "includePossible": "Also include documents for the schemes that may apply ({{count}})",
+    "conflict": "{{first}} and {{second}} cannot be combined. Choose one.",
+    "updating": "Updating the list...",
+    "back": "Back to results"
   }
 }

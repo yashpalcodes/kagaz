@@ -1,4 +1,11 @@
-import type { EligibilityResponse, FieldDef, SchemeInfo, StateInfo } from "./types";
+import type {
+  DocumentInfo,
+  EligibilityResponse,
+  FieldDef,
+  PlanResponse,
+  SchemeInfo,
+  StateInfo,
+} from "./types";
 
 export const API_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
 
@@ -36,6 +43,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+const post = (body: unknown, signal?: AbortSignal): RequestInit => ({
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+  signal,
+});
+
+type Profile = Record<string, string | number | boolean>;
+
 export const api = {
   states: (signal?: AbortSignal) =>
     request<{ states: StateInfo[] }>("/states", { signal }).then((r) => r.states),
@@ -48,15 +64,19 @@ export const api = {
       signal,
     }).then((r) => r.schemes),
 
-  eligibility: (
-    state: string,
-    profile: Record<string, string | number | boolean>,
-    signal?: AbortSignal,
-  ) =>
-    request<EligibilityResponse>("/eligibility", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ state, profile }),
+  documents: (state: string, signal?: AbortSignal) =>
+    request<{ documents: DocumentInfo[] }>(`/documents?state=${encodeURIComponent(state)}`, {
       signal,
-    }),
+    }).then((r) => r.documents),
+
+  eligibility: (state: string, profile: Profile, signal?: AbortSignal) =>
+    request<EligibilityResponse>("/eligibility", post({ state, profile }, signal)),
+
+  plan: (
+    state: string,
+    profile: Profile,
+    owned: string[],
+    includePossible: boolean,
+    signal?: AbortSignal,
+  ) => request<PlanResponse>("/plan", post({ state, profile, owned, includePossible }, signal)),
 };

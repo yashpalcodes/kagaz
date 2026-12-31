@@ -84,3 +84,48 @@ export interface SchemeInfo {
   replaces: string | null;
   text: Record<string, SchemeText>;
 }
+
+export interface DocumentText {
+  name?: string;
+  description?: string;
+}
+
+export interface DocumentInfo {
+  type: string;
+  name: string;
+  description: string | null;
+  text: Record<string, DocumentText>;
+  issuer: string;
+  issuerText: Record<string, string>;
+  portalUrl: string | null;
+  validityMonths: number | null;
+  verified: boolean;
+  source: "central" | "state";
+}
+
+export interface PlanStepData {
+  order: number;
+  wave: number;
+  type: string;
+  name: string;
+  issuer: string;
+  portalUrl?: string;
+  validityMonths?: number;
+  verified: boolean;
+  source: "central" | "state";
+  /** Documents in this plan to get before this one. */
+  waitsFor: string[];
+  /** Schemes (by id) that need this document. */
+  servedBy: string[];
+}
+
+export interface PlanResponse extends EligibilityResponse {
+  replaced: { central: string; by: string }[];
+  conflicts: { schemes: [string, string] }[];
+  plan: {
+    steps: PlanStepData[];
+    alreadyHave: { type: string; name: string }[];
+    byScheme: Record<string, string[]>;
+  };
+  schemeNames: Record<string, string>;
+}

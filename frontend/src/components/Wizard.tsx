@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { prefillFor } from "../wizard/flow";
 import { useWizard } from "../wizard/useWizard";
+import { PlanStep } from "./PlanStep";
 import { QuestionStep } from "./QuestionStep";
 import { ResultsStep } from "./ResultsStep";
 import { ReviewStep } from "./ReviewStep";
@@ -36,7 +37,22 @@ export function Wizard({ onExit }: { onExit: () => void }) {
   } else if (screen.kind === "loading") {
     body = <p role="status">{t("wizard.loading")}</p>;
   } else if (screen.kind === "review") {
-    if (wizard.showResults && wizard.eligibility) {
+    if (wizard.showResults && wizard.showPlan) {
+      body = (
+        <PlanStep
+          plan={wizard.plan}
+          busy={wizard.planBusy}
+          failed={wizard.planFailed}
+          infos={wizard.infos}
+          docs={wizard.docs}
+          includePossible={wizard.includePossible}
+          onIncludePossible={actions.setIncludePossible}
+          onToggleOwned={actions.toggleOwned}
+          onRetry={wizard.retry}
+          onBack={actions.closePlan}
+        />
+      );
+    } else if (wizard.showResults && wizard.eligibility) {
       const state = catalog.states.find((s) => s.code === flow.stateCode);
       body = (
         <ResultsStep
@@ -45,6 +61,7 @@ export function Wizard({ onExit }: { onExit: () => void }) {
           fields={catalog.fields}
           stateLabel={state?.names?.[lang] || state?.name || flow.stateCode || ""}
           onAnswerMore={actions.answerMore}
+          onViewPlan={actions.viewPlan}
           onChangeAnswers={actions.changeAnswers}
         />
       );

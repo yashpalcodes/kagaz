@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
-import type { EligibilityResponse, FieldDef, SchemeInfo, StateInfo } from "../api/types";
+import type {
+  DocumentInfo,
+  EligibilityResponse,
+  FieldDef,
+  PlanResponse,
+  SchemeInfo,
+  StateInfo,
+} from "../api/types";
 import {
   answerQuestion,
   answersKey,
@@ -16,6 +23,7 @@ import {
   type FlowState,
   type Screen,
 } from "./flow";
+import { toggleItem } from "./planView";
 
 export type Catalog =
   | { status: "loading" }
@@ -39,6 +47,21 @@ export function useWizard() {
   const [infoState, setInfoState] = useState<{
     code: string;
     infos: Map<string, SchemeInfo>;
+  } | null>(null);
+
+  const [showPlan, setShowPlan] = useState(false);
+  const [owned, setOwned] = useState<string[]>([]);
+  const [includePossible, setIncludePossible] = useState(false);
+  const [planState, setPlanState] = useState<{
+    key: string;
+    base: string;
+    data: PlanResponse;
+  } | null>(null);
+  const [planFailed, setPlanFailed] = useState(false);
+  const [planAttempt, setPlanAttempt] = useState(0);
+  const [docState, setDocState] = useState<{
+    code: string;
+    docs: Map<string, DocumentInfo>;
   } | null>(null);
 
   useEffect(() => {
@@ -73,7 +96,7 @@ export function useWizard() {
     return () => controller.abort();
   }, [key, eligibilityAttempt]);
 
-  // Scheme details are only a nicety. When they cannot be loaded the results use the names alone.
+  // Scheme and document details are only a nicety. Without them the app shows names alone.
   useEffect(() => {
     const code = flow.stateCode;
     if (code === null) return;
@@ -84,8 +107,29 @@ export function useWizard() {
       .catch(() => {
         if (!controller.signal.aborted) setInfoState({ code, infos: new Map() });
       });
+    api
+      .documents(code, controller.signal)
+      .then((list) => setDocState({ code, docs: new Map(list.map((d) => [d.type, d] as const)) }))
+      .catch(() => {
+        if (!controller.signal.aborted) setDocState({ code, docs: new Map() });
+      });
     return () => controller.abort();
   }, [flow.stateCode]);
+
+  const planKey = key === null ? null : JSON.stringify([key, [...owned].sort(), includePossible]);
+
+  useEffect(() => {
+    if (!showPlan || key === null || planKey === null || flow.stateCode === null) return;
+    const controller = new AbortController();
+    setPlanFailed(false);
+    api
+      .plan(flow.stateCode, { ...flow.answers }, owned, includePossible, controller.signal)
+      .then((data) => setPlanState({ key: planKey, base: key, data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setPlanFailed(true);
+      });
+    return () => controller.abort();
+  }, [showPlan, planKey, planAttempt]);
 
   // A response is only used for the exact answers it was asked about.
   const loaded = key !== null && result?.key === key ? result.data : null;
@@ -95,15 +139,23 @@ export function useWizard() {
     ? { eligible: loaded.eligible.length, possible: loaded.possible.length }
     : null;
   const infos = infoState !== null && infoState.code === flow.stateCode ? infoState.infos : null;
+  const docs = docState !== null && docState.code === flow.stateCode ? docState.docs : null;
+
+  // The previous plan stays on screen while a new one loads, as long as the answers are the same.
+  const usablePlan = planState !== null && planState.base === key ? planState : null;
+  const plan = usablePlan?.data ?? null;
+  const planBusy = usablePlan !== null && usablePlan.key !== planKey && !planFailed;
 
   const retry = useCallback(() => {
     if (catalog.status === "error") setCatalogAttempt((n) => n + 1);
+    else if (planFailed) setPlanAttempt((n) => n + 1);
     else setEligibilityAttempt((n) => n + 1);
-  }, [catalog.status]);
+  }, [catalog.status, planFailed]);
 
-  // Any change to the questions closes the results.
+  // Any change to the questions closes the results and the plan.
   const change = (next: (f: FlowState) => FlowState) => {
     setShowResults(false);
+    setShowPlan(false);
     setFlow(next);
   };
 
@@ -114,10 +166,21 @@ export function useWizard() {
     counts,
     eligibility: loaded,
     infos,
+    docs,
     showResults,
+    showPlan,
+    plan,
+    planBusy,
+    planFailed,
+    owned,
+    includePossible,
     retry,
     actions: {
-      chooseState: (code: string) => change((f) => chooseState(f, code)),
+      chooseState: (code: string) => {
+        setOwned([]);
+        setIncludePossible(false);
+        change((f) => chooseState(f, code));
+      },
       answer: (field: string, value: Answer) => change((f) => answerQuestion(f, field, value)),
       skip: (field: string) => change((f) => skipQuestion(f, field)),
       back: () => change((f) => goBack(f)),
@@ -125,6 +188,10 @@ export function useWizard() {
       answerMore: (fields: string[]) => change((f) => reopenQuestions(f, fields)),
       viewResults: () => setShowResults(true),
       changeAnswers: () => setShowResults(false),
+      viewPlan: () => setShowPlan(true),
+      closePlan: () => setShowPlan(false),
+      toggleOwned: (type: string) => setOwned((list) => toggleItem(list, type)),
+      setIncludePossible,
     },
   };
 }

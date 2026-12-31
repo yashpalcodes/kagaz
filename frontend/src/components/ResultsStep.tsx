@@ -13,6 +13,7 @@ interface Props {
   fields: ReadonlyMap<string, FieldDef>;
   stateLabel: string;
   onAnswerMore: (fields: string[]) => void;
+  onViewPlan: () => void;
   onChangeAnswers: () => void;
 }
 
@@ -22,6 +23,7 @@ export function ResultsStep({
   fields,
   stateLabel,
   onAnswerMore,
+  onViewPlan,
   onChangeAnswers,
 }: Props) {
   const { t, i18n } = useTranslation();
@@ -82,7 +84,7 @@ export function ResultsStep({
             <button
               type="button"
               onClick={() => onAnswerMore(stillNeeded)}
-              className={primaryButton}
+              className={secondaryButton}
             >
               {t("results.answerMore")}
             </button>
@@ -113,7 +115,9 @@ export function ResultsStep({
       )}
 
       <div className="flex flex-col gap-4">
-        <p className="rounded-xl bg-slate-100 p-4 text-slate-700">{t("results.docsSoon")}</p>
+        <button type="button" onClick={onViewPlan} className={primaryButton}>
+          {t("results.docsButton")}
+        </button>
         <div>
           <button type="button" onClick={onChangeAnswers} className={secondaryButton}>
             {t("results.changeAnswers")}
