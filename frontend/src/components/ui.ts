@@ -10,3 +10,5 @@ export const choiceButton = (active: boolean) =>
       ? "border-brand bg-teal-50 text-brand-dark"
       : "border-slate-300 bg-white text-slate-900 hover:bg-slate-100"
   }`;
+
+export const dangerButton = `min-h-12 rounded-xl bg-red-700 px-5 text-base font-semibold text-white hover:bg-red-800 disabled:opacity-60 ${focus}`;

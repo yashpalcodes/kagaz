@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api/client";
 import type {
   DocumentInfo,
@@ -8,6 +8,14 @@ import type {
   SchemeInfo,
   StateInfo,
 } from "../api/types";
+import {
+  restoreSession,
+  SESSION_KEY,
+  toSaved,
+  type SavedSession,
+  type View,
+} from "../storage/session";
+import type { KeyValueStore } from "../storage/store";
 import {
   answerQuestion,
   answersKey,
@@ -35,8 +43,11 @@ export interface Counts {
   possible: number;
 }
 
-/** Holds the wizard's state and talks to the API. All question logic lives in flow.ts. */
-export function useWizard() {
+/**
+ * Holds the wizard's state and talks to the API. All question logic lives in flow.ts.
+ * Progress is saved to `store` after every change, and `resume` restores an earlier session.
+ */
+export function useWizard(store: KeyValueStore, resume: SavedSession | null) {
   const [flow, setFlow] = useState<FlowState>(initialFlow);
   const [catalog, setCatalog] = useState<Catalog>({ status: "loading" });
   const [result, setResult] = useState<{ key: string; data: EligibilityResponse } | null>(null);
@@ -51,6 +62,7 @@ export function useWizard() {
 
   const [showPlan, setShowPlan] = useState(false);
   const [owned, setOwned] = useState<string[]>([]);
+  const [collected, setCollected] = useState<string[]>([]);
   const [includePossible, setIncludePossible] = useState(false);
   const [planState, setPlanState] = useState<{
     key: string;
@@ -64,17 +76,31 @@ export function useWizard() {
     docs: Map<string, DocumentInfo>;
   } | null>(null);
 
+  const resumeRef = useRef(resume);
+
   useEffect(() => {
     const controller = new AbortController();
     setCatalog({ status: "loading" });
     Promise.all([api.states(controller.signal), api.fields(controller.signal)])
-      .then(([states, fields]) =>
-        setCatalog({
-          status: "ready",
-          states,
-          fields: new Map(fields.map((f) => [f.id, f] as const)),
-        }),
-      )
+      .then(([states, fieldList]) => {
+        const fields = new Map(fieldList.map((f) => [f.id, f] as const));
+        setCatalog({ status: "ready", states, fields });
+
+        // A saved session is applied once, together with the catalog, so no other screen flashes first.
+        const saved = resumeRef.current;
+        if (saved) {
+          resumeRef.current = null;
+          const restored = restoreSession(saved, fields, states);
+          if (restored) {
+            setFlow(restored.flow);
+            setOwned(restored.owned);
+            setCollected(restored.collected);
+            setIncludePossible(restored.includePossible);
+            setShowResults(restored.view !== "questions");
+            setShowPlan(restored.view === "plan");
+          }
+        }
+      })
       .catch(() => {
         if (!controller.signal.aborted) setCatalog({ status: "error" });
       });
@@ -116,20 +142,35 @@ export function useWizard() {
     return () => controller.abort();
   }, [flow.stateCode]);
 
-  const planKey = key === null ? null : JSON.stringify([key, [...owned].sort(), includePossible]);
+  const infos = infoState !== null && infoState.code === flow.stateCode ? infoState.infos : null;
+  const docs = docState !== null && docState.code === flow.stateCode ? docState.docs : null;
+
+  // A saved document that no longer exists would make the plan request fail, so it is left out.
+  const sentOwned = docs !== null && docs.size > 0 ? owned.filter((t) => docs.has(t)) : owned;
+  const planKey =
+    key === null ? null : JSON.stringify([key, [...sentOwned].sort(), includePossible]);
+  const docsLoaded = docs !== null;
 
   useEffect(() => {
-    if (!showPlan || key === null || planKey === null || flow.stateCode === null) return;
+    if (!showPlan || key === null || planKey === null || flow.stateCode === null || !docsLoaded)
+      return;
     const controller = new AbortController();
     setPlanFailed(false);
     api
-      .plan(flow.stateCode, { ...flow.answers }, owned, includePossible, controller.signal)
+      .plan(flow.stateCode, { ...flow.answers }, sentOwned, includePossible, controller.signal)
       .then((data) => setPlanState({ key: planKey, base: key, data }))
       .catch(() => {
         if (!controller.signal.aborted) setPlanFailed(true);
       });
     return () => controller.abort();
-  }, [showPlan, planKey, planAttempt]);
+  }, [showPlan, planKey, planAttempt, docsLoaded]);
+
+  const view: View = showResults && showPlan ? "plan" : showResults ? "results" : "questions";
+
+  useEffect(() => {
+    const saved = toSaved(flow, owned, collected, includePossible, view);
+    if (saved !== null) void store.set(SESSION_KEY, saved);
+  }, [flow, owned, collected, includePossible, view, store]);
 
   // A response is only used for the exact answers it was asked about.
   const loaded = key !== null && result?.key === key ? result.data : null;
@@ -138,8 +179,6 @@ export function useWizard() {
   const counts: Counts | null = loaded
     ? { eligible: loaded.eligible.length, possible: loaded.possible.length }
     : null;
-  const infos = infoState !== null && infoState.code === flow.stateCode ? infoState.infos : null;
-  const docs = docState !== null && docState.code === flow.stateCode ? docState.docs : null;
 
   // The previous plan stays on screen while a new one loads, as long as the answers are the same.
   const usablePlan = planState !== null && planState.base === key ? planState : null;
@@ -172,12 +211,13 @@ export function useWizard() {
     plan,
     planBusy,
     planFailed,
-    owned,
     includePossible,
+    collected,
     retry,
     actions: {
       chooseState: (code: string) => {
         setOwned([]);
+        setCollected([]);
         setIncludePossible(false);
         change((f) => chooseState(f, code));
       },
@@ -190,7 +230,11 @@ export function useWizard() {
       changeAnswers: () => setShowResults(false),
       viewPlan: () => setShowPlan(true),
       closePlan: () => setShowPlan(false),
-      toggleOwned: (type: string) => setOwned((list) => toggleItem(list, type)),
+      toggleOwned: (type: string) => {
+        setOwned((list) => toggleItem(list, type));
+        setCollected((list) => list.filter((x) => x !== type));
+      },
+      toggleCollected: (type: string) => setCollected((list) => toggleItem(list, type)),
       setIncludePossible,
     },
   };

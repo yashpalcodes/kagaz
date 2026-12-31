@@ -28,7 +28,6 @@
     "next": "Next",
     "back": "Back",
     "skip": "I don't know, skip",
-    "startOver": "Start over",
     "progress": "Question {{position}} of about {{total}}",
     "units": {
       "years": "years",
@@ -41,7 +40,8 @@
       "whole": "Enter a whole number.",
       "min": "Must be at least {{min}}.",
       "max": "Must be at most {{max}}."
-    }
+    },
+    "home": "Home"
   },
   "review": {
     "title": "Check your answers",
@@ -102,11 +102,44 @@
     "validity_one": "Valid for {{count}} month",
     "validity_other": "Valid for {{count}} months",
     "unverified": "Details not yet verified. Confirm at the office.",
-    "haveIt": "I already have this",
     "alreadyTitle": "Documents you already have",
     "includePossible": "Also include documents for the schemes that may apply ({{count}})",
     "conflict": "{{first}} and {{second}} cannot be combined. Choose one.",
     "updating": "Updating the list...",
-    "back": "Back to results"
+    "back": "Back to results",
+    "progress": "{{done}} of {{total}} collected",
+    "collected": "I have collected this",
+    "collectedBadge": "Collected",
+    "hadBefore": "I already had this before",
+    "undoOwned": "I do not have this",
+    "canStart": "You have what you need. You can start this now.",
+    "allDone": "All documents collected. You can now apply for the schemes."
+  },
+  "saved": {
+    "found": "You have a saved check on this phone.",
+    "continue": "Continue where I left off",
+    "startNew": "Start a new check",
+    "note": "Your answers and checklist are saved only on this phone. The service does not keep them.",
+    "forget": "Delete my saved data",
+    "forgetConfirm": "Delete everything saved on this phone?",
+    "forgetYes": "Yes, delete",
+    "cancel": "Cancel"
+  },
+  "share": {
+    "title": "Share this list",
+    "intro": "Anyone who opens this link sees only the state and the names of the documents, in order. Your answers are not in it.",
+    "linkLabel": "Link to share",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it.",
+    "message": "Documents to collect, in order"
+  },
+  "shared": {
+    "title": "Documents to collect",
+    "intro": "Someone shared this list with you. Follow the groups in order.",
+    "state": "State: {{state}}",
+    "invalid": "This link is not valid.",
+    "makeOwn": "Check what I qualify for"
   }
 }

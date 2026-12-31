@@ -356,9 +356,9 @@ describe("intake wizard", () => {
     await heading("What is your gender?");
   });
 
-  it("returns home from Start over", async () => {
+  it("returns home from the Home button", async () => {
     await openFirstQuestion();
-    click("Start over");
+    click("Home");
     expect(screen.getByRole("button", { name: "Start" })).toBeTruthy();
   });
 });

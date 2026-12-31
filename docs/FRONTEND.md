@@ -201,3 +201,52 @@ them from structured data instead.
 
 Files: `components/PlanStep.tsx`, `wizard/planView.ts` (grouping), `wizard/documentText.ts`.
 Which documents the family holds is kept in memory for now. Saving it on the device comes next.
+
+## Saved data and sharing
+
+### What is saved on the device
+
+After a state is chosen, the app saves one record in IndexedDB (database `kagaz`, store `kv`, key
+`session`): the state, the answers, the skipped questions, the documents marked "I already had this
+before", the documents ticked as collected, the "include schemes that may apply" choice and the
+screen that was open. The language choice is kept separately in localStorage.
+
+- On the home screen a saved check offers **Continue where I left off**, which returns to the same
+  screen, and **Start a new check**.
+- A saved record is validated every time it is loaded. Unknown questions, out-of-range values,
+  removed documents and a state that no longer exists are dropped, so changed data never breaks a
+  returning user. A corrupted record is ignored.
+- **Delete my saved data** (home screen and inside the check) asks once, then clears everything,
+  including the ticks of a shared list. The **Home** button leaves the data in place.
+- When the browser cannot keep data (some private modes), nothing is saved, no saving notice or
+  delete button is shown, and the app works as before.
+- The service never stores answers. They are sent to it only to compute a result, and it does not log them.
+
+### Two kinds of tick
+
+- **I have collected this** tracks progress. It never changes the plan. When every document a step
+  waits for is collected, the step shows "You have what you need. You can start this now."
+- **I already had this before** removes the document and rebuilds the plan, since its prerequisites
+  are no longer needed. It can be undone from "Documents you already have".
+
+### Share link
+
+https://<app>/#share=1&state=KA&docs=aadhaar.1,ration_card.2&lang=kn
+
+The link holds only the state, each document with its group number, and the sender's language. It
+holds no answers and no scheme names. It is in the `#` fragment, which browsers never send to a
+server. Opening it shows a read-only checklist with the same cards (without "needed for" and
+without "I already had this before"), in the sender's language, and the receiver's ticks are saved
+on their device. A link is rejected as invalid if anything in it is unexpected: a bad state or
+document id, an unknown group, a repeated document, more than 30 documents, or no known document.
+
+The Share button uses the phone's share sheet when it exists. Copy link works everywhere, and the
+link is always shown in a field so it can be copied by hand.
+
+### Files
+
+storage/store.ts IndexedDB key-value store, with memory and no-op versions
+storage/session.ts saved record: shape check, restore against current questions
+share/link.ts build and read the share link
+share/progress.ts ticks saved for a shared list
+components/ ShareBox, ForgetButton, DocumentCard, SharedPlanView

@@ -1,8 +1,11 @@
 import { useTranslation } from "react-i18next";
 import type { DocumentInfo, PlanResponse, SchemeInfo } from "../api/types";
+import { buildShareUrl, shareBase } from "../share/link";
 import { documentText } from "../wizard/documentText";
 import { groupByWave } from "../wizard/planView";
 import { schemeText } from "../wizard/schemeText";
+import { DocumentCard } from "./DocumentCard";
+import { ShareBox } from "./ShareBox";
 import { primaryButton, secondaryButton } from "./ui";
 import { useFocusHeading } from "./useFocusHeading";
 
@@ -11,29 +14,22 @@ interface Props {
   /** A newer plan is being loaded. The previous one stays on screen. */
   busy: boolean;
   failed: boolean;
+  stateCode: string;
   infos: ReadonlyMap<string, SchemeInfo> | null;
   docs: ReadonlyMap<string, DocumentInfo> | null;
   includePossible: boolean;
+  /** Document types ticked as collected. */
+  collected: readonly string[];
   onIncludePossible: (value: boolean) => void;
   onToggleOwned: (type: string) => void;
+  onToggleCollected: (type: string) => void;
   onRetry: () => void;
   onBack: () => void;
 }
 
-export function PlanStep({
-  plan,
-  busy,
-  failed,
-  infos,
-  docs,
-  includePossible,
-  onIncludePossible,
-  onToggleOwned,
-  onRetry,
-  onBack,
-}: Props) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage ?? "en";
+export function PlanStep(props: Props) {
+  const { plan, busy, failed, onRetry, onBack } = props;
+  const { t } = useTranslation();
   const heading = useFocusHeading("plan");
 
   return (
@@ -56,16 +52,7 @@ export function PlanStep({
       {plan === null ? (
         !failed && <p role="status">{t("wizard.loading")}</p>
       ) : (
-        <PlanBody
-          plan={plan}
-          busy={busy}
-          lang={lang}
-          infos={infos}
-          docs={docs}
-          includePossible={includePossible}
-          onIncludePossible={onIncludePossible}
-          onToggleOwned={onToggleOwned}
-        />
+        <PlanBody {...props} plan={plan} />
       )}
 
       <div>
@@ -77,46 +64,65 @@ export function PlanStep({
   );
 }
 
-interface BodyProps extends Pick<
-  Props,
-  "infos" | "docs" | "includePossible" | "onIncludePossible" | "onToggleOwned"
-> {
+function CollectedBar({ done, total }: { done: number; total: number }) {
+  const { t } = useTranslation();
+  const label = t("plan.progress", { done, total });
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={done}
+        aria-valuetext={label}
+        className="h-3 w-full overflow-hidden rounded-full bg-slate-200"
+      >
+        <div className="h-full bg-brand" style={{ width: `${(done / total) * 100}%` }} />
+      </div>
+      <p className="font-semibold text-slate-700">{label}</p>
+    </div>
+  );
+}
+
+interface BodyProps extends Props {
   plan: PlanResponse;
-  busy: boolean;
-  lang: string;
 }
 
 function PlanBody({
   plan,
   busy,
-  lang,
+  stateCode,
   infos,
   docs,
   includePossible,
+  collected,
   onIncludePossible,
   onToggleOwned,
+  onToggleCollected,
 }: BodyProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage ?? "en";
 
   const steps = plan.plan.steps;
+  const done = new Set(collected);
+  const doneCount = steps.filter((s) => done.has(s.type)).length;
   const names = new Map(steps.map((s) => [s.type, s.name] as const));
+
   const schemeName = (id: string) =>
     schemeText(infos?.get(id), plan.schemeNames[id] ?? id, lang).name;
   const docName = (type: string) =>
     documentText(docs?.get(type), names.get(type) ?? type, "", lang).name;
 
-  const checkbox = (type: string, name: string, checked: boolean) => (
-    <label className="flex min-h-12 items-center gap-3 font-semibold">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={() => onToggleOwned(type)}
-        aria-label={`${t("plan.haveIt")}: ${name}`}
-        className="h-6 w-6 accent-teal-700"
-      />
-      <span>{t("plan.haveIt")}</span>
-    </label>
-  );
+  const shareUrl =
+    steps.length > 0
+      ? buildShareUrl(shareBase(), {
+          state: stateCode,
+          docs: steps.map((s) => ({ type: s.type, wave: s.wave })),
+          lang,
+        })
+      : null;
 
   return (
     <>
@@ -125,6 +131,13 @@ function PlanBody({
         {t("plan.summary", { count: steps.length })}
       </p>
       {busy && <p className="text-sm text-slate-600">{t("plan.updating")}</p>}
+
+      {steps.length > 0 && <CollectedBar done={doneCount} total={steps.length} />}
+      {steps.length > 0 && doneCount === steps.length && (
+        <p className="rounded-xl bg-teal-50 p-4 font-semibold text-brand-dark">
+          {t("plan.allDone")}
+        </p>
+      )}
 
       {plan.conflicts.map((c) => (
         <p
@@ -166,56 +179,24 @@ function PlanBody({
           <ol start={group.steps[0]?.order} className="flex flex-col gap-4">
             {group.steps.map((step) => {
               const text = documentText(docs?.get(step.type), step.name, step.issuer, lang);
+              const waiting = step.waitsFor.filter((type) => !done.has(type));
               return (
-                <li
+                <DocumentCard
                   key={step.type}
-                  className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5"
-                >
-                  <div className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white"
-                    >
-                      {step.order}
-                    </span>
-                    <div>
-                      <h4 className="text-xl font-bold">{text.name}</h4>
-                      {text.description && <p className="text-slate-600">{text.description}</p>}
-                    </div>
-                  </div>
-
-                  <p>
-                    <strong>{t("plan.neededFor")}:</strong>{" "}
-                    {step.servedBy.map(schemeName).join(", ")}
-                  </p>
-                  <p>
-                    <strong>{t("plan.issuedBy")}:</strong> {text.issuer}
-                  </p>
-                  {step.waitsFor.length > 0 && (
-                    <p>
-                      <strong>{t("plan.waitsFor")}:</strong> {step.waitsFor.map(docName).join(", ")}
-                    </p>
-                  )}
-                  {step.validityMonths !== undefined && (
-                    <p>{t("plan.validity", { count: step.validityMonths })}</p>
-                  )}
-                  {step.portalUrl && (
-                    <p>
-                      <a
-                        href={step.portalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-brand underline"
-                      >
-                        {t("plan.whereToApply")}
-                      </a>
-                    </p>
-                  )}
-                  {!step.verified && (
-                    <p className="text-sm text-amber-800">{t("plan.unverified")}</p>
-                  )}
-                  {checkbox(step.type, text.name, false)}
-                </li>
+                  order={step.order}
+                  name={text.name}
+                  description={text.description}
+                  issuer={text.issuer}
+                  neededFor={step.servedBy.map(schemeName)}
+                  waiting={waiting.map(docName)}
+                  canStart={step.waitsFor.length > 0 && waiting.length === 0}
+                  validityMonths={step.validityMonths}
+                  portalUrl={step.portalUrl}
+                  verified={step.verified}
+                  collected={done.has(step.type)}
+                  onToggleCollected={() => onToggleCollected(step.type)}
+                  onHadBefore={() => onToggleOwned(step.type)}
+                />
               );
             })}
           </ol>
@@ -233,13 +214,22 @@ function PlanBody({
               return (
                 <li key={d.type} className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="text-lg font-semibold">{name}</span>
-                  {checkbox(d.type, name, true)}
+                  <button
+                    type="button"
+                    onClick={() => onToggleOwned(d.type)}
+                    aria-label={`${t("plan.undoOwned")}: ${name}`}
+                    className={secondaryButton}
+                  >
+                    {t("plan.undoOwned")}
+                  </button>
                 </li>
               );
             })}
           </ul>
         </section>
       )}
+
+      {shareUrl && <ShareBox url={shareUrl} />}
     </>
   );
 }

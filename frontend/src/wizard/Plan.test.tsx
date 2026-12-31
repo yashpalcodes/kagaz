@@ -1,206 +1,14 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "../App";
 import i18n from "../i18n";
+import { installFakeApi, type FakeApi } from "../testing/fakeApi";
+import { click, heading, openPlan } from "../testing/ui";
 
-const FIELDS = [
-  {
-    id: "age",
-    type: "number",
-    label: "Age",
-    unit: "years",
-    integer: true,
-    question: { en: "How old are you?" },
-  },
-];
-
-const STATES = [
-  { code: "KA", name: "Karnataka", status: "partial", languages: ["kn", "en"], schemeCount: 2 },
-];
-
-const scheme = (id: string, name: string) => ({
-  id,
-  level: "central",
-  state: null,
-  category: "test",
-  name,
-  benefit: null,
-  nodalAgency: null,
-  applyPortal: null,
-  sourceUrl: "https://source.example/" + id,
-  lastVerified: "2026-11-28",
-  replaces: null,
-  text: { en: { summary: name + " summary" } },
-});
-const INFOS = [
-  scheme("central.pension", "Old Age Pension"),
-  scheme("central.bank", "Bank Account Scheme"),
-];
-
-const DOCS = [
-  {
-    type: "aadhaar",
-    name: "Aadhaar card",
-    description: "12-digit identity number",
-    text: { kn: { name: "ಆಧಾರ್ ಕಾರ್ಡ್", description: "12 ಅಂಕಿಯ ಗುರುತಿನ ಸಂಖ್ಯೆ" } },
-    issuer: "UIDAI",
-    issuerText: { kn: "ಯುಐಡಿಎಐ" },
-    portalUrl: null,
-    validityMonths: null,
-    verified: true,
-    source: "central",
-  },
-  {
-    type: "ration_card",
-    name: "Ration card",
-    description: null,
-    text: {},
-    issuer: "Food Department",
-    issuerText: {},
-    portalUrl: "https://ration.example/apply",
-    validityMonths: 12,
-    verified: false,
-    source: "state",
-  },
-];
-
-interface FakeStep {
-  type: string;
-  name: string;
-  issuer: string;
-  portalUrl?: string;
-  validityMonths?: number;
-  verified: boolean;
-  source: "central" | "state";
-  waitsFor: string[];
-  servedBy: string[];
-}
-
-const BASE_STEPS: FakeStep[] = [
-  {
-    type: "aadhaar",
-    name: "Aadhaar card",
-    issuer: "UIDAI",
-    verified: true,
-    source: "central",
-    waitsFor: [],
-    servedBy: ["central.pension"],
-  },
-  {
-    type: "ration_card",
-    name: "Ration card",
-    issuer: "Food Department",
-    portalUrl: "https://ration.example/apply",
-    validityMonths: 12,
-    verified: false,
-    source: "state",
-    waitsFor: ["aadhaar"],
-    servedBy: ["central.pension"],
-  },
-];
-
-const BANK_STEP: FakeStep = {
-  type: "bank_account",
-  name: "Bank account passbook",
-  issuer: "Any bank",
-  verified: true,
-  source: "central",
-  waitsFor: [],
-  servedBy: ["central.bank"],
-};
-
-interface PlanBody {
-  owned?: string[];
-  includePossible?: boolean;
-}
-
-let planFails = false;
-let emptyPlan = false;
-let withConflict = false;
-
-function planResponse(body: PlanBody) {
-  const owned = new Set(body.owned ?? []);
-  const all = body.includePossible ? [...BASE_STEPS, BANK_STEP] : BASE_STEPS;
-
-  const steps = emptyPlan
-    ? []
-    : all
-        .filter((s) => !owned.has(s.type))
-        .map((s) => ({ ...s, waitsFor: s.waitsFor.filter((w) => !owned.has(w)) }))
-        .map((s) => ({ ...s, wave: s.waitsFor.length > 0 ? 2 : 1 }))
-        .sort((a, b) => a.wave - b.wave || a.type.localeCompare(b.type))
-        .map((s, i) => ({ ...s, order: i + 1 }));
-
-  return {
-    ...eligibilityResponse(),
-    replaced: [],
-    conflicts: withConflict ? [{ schemes: ["central.bank", "central.pension"] }] : [],
-    plan: {
-      steps,
-      alreadyHave: emptyPlan
-        ? []
-        : all.filter((s) => owned.has(s.type)).map((s) => ({ type: s.type, name: s.name })),
-      byScheme: {},
-    },
-    schemeNames: { "central.pension": "Old Age Pension", "central.bank": "Bank Account Scheme" },
-  };
-}
-
-function eligibilityResponse() {
-  return {
-    state: "KA",
-    eligible: [
-      {
-        id: "central.pension",
-        name: "Old Age Pension",
-        level: "central",
-        result: "pass",
-        because: [],
-        reasons: [{ field: "age", op: "gte", expected: 60, actual: 66 }],
-        needs: [],
-      },
-    ],
-    possible: [
-      {
-        id: "central.bank",
-        name: "Bank Account Scheme",
-        level: "central",
-        result: "unknown",
-        because: [],
-        reasons: [],
-        needs: ["age"],
-      },
-    ],
-    notEligible: [],
-    // Nothing is left to ask, so the wizard goes straight to the review.
-    nextQuestions: [],
-  };
-}
-
-const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body });
-const fetchMock = vi.fn();
+let api: FakeApi;
 
 beforeEach(async () => {
-  planFails = false;
-  emptyPlan = false;
-  withConflict = false;
-  fetchMock.mockReset();
-  fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
-    const path = String(url).replace(/^\/api/, "");
-    if (path === "/health") return ok({ status: "ok" });
-    if (path === "/states") return ok({ states: STATES });
-    if (path === "/profile-fields") return ok({ fields: FIELDS });
-    if (path.startsWith("/schemes")) return ok({ state: "KA", schemes: INFOS });
-    if (path.startsWith("/documents")) return ok({ state: "KA", documents: DOCS });
-    if (path === "/eligibility") return ok(eligibilityResponse());
-    if (path === "/plan") {
-      if (planFails) throw new Error("offline");
-      return ok(planResponse(JSON.parse(String(init?.body)) as PlanBody));
-    }
-    return { ok: false, status: 404, json: async () => ({ error: { message: "No such route" } }) };
-  });
-  vi.stubGlobal("fetch", fetchMock);
+  api = installFakeApi();
   await i18n.changeLanguage("en");
 });
 
@@ -209,25 +17,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
-const heading = (name: string) => screen.findByRole("heading", { name });
-
-async function openPlan() {
-  render(<App />);
-  click("Start");
-  await heading("Which state do you live in?");
-  fireEvent.click(await screen.findByRole("button", { name: /Karnataka/ }));
-  await heading("Check your answers");
-  click("See my schemes");
-  await heading("Your schemes");
-  click("See documents to collect");
-  await heading("Documents to collect");
-}
-
-const planRequests = () =>
-  fetchMock.mock.calls
-    .filter((call) => String(call[0]).endsWith("/plan"))
-    .map((call) => JSON.parse(String((call[1] as RequestInit).body)) as PlanBody);
+const collected = (name: string) =>
+  screen.getByRole("checkbox", { name: `I have collected this: ${name}` });
 
 describe("action plan", () => {
   it("shows the documents in groups with what each is for, who issues it and what to get first", async () => {
@@ -261,11 +52,38 @@ describe("action plan", () => {
     );
   });
 
-  it("rebuilds the plan when a document is marked as already owned, and when it is unmarked", async () => {
+  it("tracks collected documents and tells when the next one can start, without rebuilding the plan", async () => {
+    await openPlan();
+    const requestsBefore = api.planRequests().length;
+    expect(screen.getByText("0 of 2 collected")).toBeTruthy();
+    expect(document.body.textContent).toContain("Get these first: Aadhaar card");
+
+    fireEvent.click(collected("Aadhaar card"));
+    expect(screen.getByText("1 of 2 collected")).toBeTruthy();
+    expect(screen.getByText("Collected")).toBeTruthy();
+    expect(screen.getByText("You have what you need. You can start this now.")).toBeTruthy();
+    expect(document.body.textContent).not.toContain("Get these first");
+
+    fireEvent.click(collected("Ration card"));
+    expect(screen.getByText("2 of 2 collected")).toBeTruthy();
+    expect(
+      screen.getByText("All documents collected. You can now apply for the schemes."),
+    ).toBeTruthy();
+
+    fireEvent.click(collected("Ration card"));
+    expect(screen.getByText("1 of 2 collected")).toBeTruthy();
+    expect(
+      screen.queryByText("All documents collected. You can now apply for the schemes."),
+    ).toBeNull();
+
+    expect(api.planRequests().length).toBe(requestsBefore);
+  });
+
+  it("rebuilds the plan when a document was already held, and when that is undone", async () => {
     await openPlan();
     await heading("Group 2: Then, when the earlier ones are ready");
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "I already have this: Aadhaar card" }));
+    click("I already had this before: Aadhaar card");
     await heading("Documents you already have");
 
     // Without the Aadhaar card, the ration card no longer waits for anything.
@@ -274,16 +92,25 @@ describe("action plan", () => {
       screen.queryByRole("heading", { name: "Group 2: Then, when the earlier ones are ready" }),
     ).toBeNull();
     expect(document.body.textContent).not.toContain("Get these first");
-    const owned = screen.getByRole("checkbox", {
-      name: "I already have this: Aadhaar card",
-    }) as HTMLInputElement;
-    expect(owned.checked).toBe(true);
-    expect(planRequests().at(-1)?.owned).toEqual(["aadhaar"]);
+    expect(api.planRequests().at(-1)?.owned).toEqual(["aadhaar"]);
 
-    fireEvent.click(owned);
+    click("I do not have this: Aadhaar card");
     await heading("Group 2: Then, when the earlier ones are ready");
     expect(screen.queryByRole("heading", { name: "Documents you already have" })).toBeNull();
-    expect(planRequests().at(-1)?.owned).toEqual([]);
+    expect(api.planRequests().at(-1)?.owned).toEqual([]);
+  });
+
+  it("forgets a collected tick when the document is marked as held before", async () => {
+    await openPlan();
+    fireEvent.click(collected("Aadhaar card"));
+    click("I already had this before: Ration card");
+    await screen.findByText("1 document to collect");
+
+    click("I do not have this: Ration card");
+    await heading("Ration card");
+    expect(screen.getByText("1 of 2 collected")).toBeTruthy();
+    expect((collected("Aadhaar card") as HTMLInputElement).checked).toBe(true);
+    expect((collected("Ration card") as HTMLInputElement).checked).toBe(false);
   });
 
   it("can include the schemes that may apply", async () => {
@@ -295,12 +122,12 @@ describe("action plan", () => {
     );
 
     await heading("Bank account passbook");
-    expect(planRequests().at(-1)?.includePossible).toBe(true);
+    expect(api.planRequests().at(-1)?.includePossible).toBe(true);
     expect(document.body.textContent).toContain("Needed for: Bank Account Scheme");
   });
 
   it("warns when two planned schemes cannot be combined", async () => {
-    withConflict = true;
+    api.controls.withConflict = true;
     await openPlan();
     expect((await screen.findAllByRole("alert"))[0].textContent).toBe(
       "Bank Account Scheme and Old Age Pension cannot be combined. Choose one.",
@@ -308,11 +135,12 @@ describe("action plan", () => {
   });
 
   it("says so when no document is needed", async () => {
-    emptyPlan = true;
+    api.controls.emptyPlan = true;
     await openPlan();
     expect(
       await screen.findByText("You do not need to collect any document for the schemes above."),
     ).toBeTruthy();
+    expect(screen.queryByText(/collected$/)).toBeNull();
   });
 
   it("shows document names, descriptions and issuers in the chosen language", async () => {
@@ -324,6 +152,7 @@ describe("action plan", () => {
     expect(screen.getByText("12 ಅಂಕಿಯ ಗುರುತಿನ ಸಂಖ್ಯೆ")).toBeTruthy();
     expect(document.body.textContent).toContain("ನೀಡುವವರು: ಯುಐಡಿಎಐ");
     expect(screen.getByRole("heading", { name: "ಗುಂಪು 1: ಇವುಗಳನ್ನು ಈಗಲೇ ಪ್ರಾರಂಭಿಸಿ" })).toBeTruthy();
+    expect(screen.getByText("2 ರಲ್ಲಿ 0 ಸಂಗ್ರಹಿಸಲಾಗಿದೆ")).toBeTruthy();
     // The ration card has no Kannada text yet, so English is shown.
     expect(screen.getByRole("heading", { name: "Ration card" })).toBeTruthy();
     expect(document.body.textContent).toContain("ಮೊದಲು ಇವುಗಳನ್ನು ಪಡೆಯಿರಿ: ಆಧಾರ್ ಕಾರ್ಡ್");
@@ -336,11 +165,11 @@ describe("action plan", () => {
   });
 
   it("shows an error with a retry when the plan cannot be loaded, then continues", async () => {
-    planFails = true;
+    api.controls.planFails = true;
     await openPlan();
     expect((await screen.findByRole("alert")).textContent).toContain("Could not reach the service");
 
-    planFails = false;
+    api.controls.planFails = false;
     click("Try again");
     await heading("Group 1: Start these now");
   });
